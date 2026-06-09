@@ -1,0 +1,17 @@
+{
+  "name": "日本語先生 · Nihongo Sensei",
+  "short_name": "日本語先生",
+  "description": "Japanese learning app — Beginner to JLPT N1 + Japanese for Everyone workbook",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0c12",
+  "theme_color": "#e52222",
+  "orientation": "portrait-primary",
+  "categories": ["education"],
+  "lang": "ja",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
