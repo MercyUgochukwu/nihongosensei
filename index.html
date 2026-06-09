@@ -6,90 +6,280 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="日本語先生">
-<meta name="theme-color" content="#0c0c12">
+<meta name="theme-color" content="#1a1a2e">
 <title>日本語先生 · Nihongo Sensei</title>
 <link rel="manifest" href="manifest.json" id="manifest-link">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
-:root{--bg:#0c0c12;--surface:#141420;--card:#1c1c2a;--border:#2a2a3d;--red:#e52222;--gold:#e6b45a;--green:#3db87a;--blue:#5b9cf6;--purple:#9b7fe8;--teal:#2dd4bf;--text:#f0ece4;--muted:#6a6a85;--soft:#9a9ab8}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-.fc-wrap{perspective:1200px}
-.fc-inner{position:relative;width:100%;transform-style:preserve-3d;transition:transform 0.55s cubic-bezier(.4,0,.2,1)}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Serif+JP:wght@400;700&display=swap');
+:root{
+  --bg:#0f0f1a;--surface:#1a1a2e;--card:#22223b;--card2:#2a2a45;--border:#35356a;
+  --red:#ff4b4b;--gold:#ffc800;--green:#58cc02;--blue:#1cb0f6;--purple:#ce82ff;
+  --teal:#2dd4bf;--orange:#ff9600;--pink:#ff86d0;
+  --text:#ffffff;--text2:#afafcf;--text3:#6b6b9a;
+  --lv-bg:#22223b;--lv-border:#35356a;
+}
+.light{
+  --bg:#f7f7f7;--surface:#ffffff;--card:#ffffff;--card2:#f0f0f5;--border:#e5e5ea;
+  --text:#1a1a2e;--text2:#555570;--text3:#999ab8;
+  --lv-bg:#f0f0f5;--lv-border:#e5e5ea;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden}
+button{cursor:pointer;font-family:'Nunito',sans-serif;border:none;outline:none}
+input{font-family:'Nunito',sans-serif;outline:none}
+
+/* ── Flip card ── */
+.fc-wrap{perspective:1000px}
+.fc-inner{position:relative;width:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
 .fc-inner.flipped{transform:rotateY(180deg)}
-.fc-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;top:0;left:0;width:100%;height:100%;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px}
+.fc-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;position:absolute;top:0;left:0;width:100%;height:100%;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .fc-back{transform:rotateY(180deg)}
-@keyframes pop{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes fadeUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-36px)}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@keyframes slide{from{transform:translateX(18px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+/* ── Animations ── */
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-12px)}60%{transform:translateY(-6px)}}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fadeUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(80px) rotate(360deg);opacity:0}}
+@keyframes successPop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes streakGlow{0%,100%{text-shadow:0 0 8px #ffc800}50%{text-shadow:0 0 24px #ffc800,0 0 40px #ff9600}}
 .pop{animation:pop .28s ease forwards}
-.shake{animation:shake .4s ease}
-.slidein{animation:slide .28s ease forwards}
-.xpf{animation:fadeUp 1.2s ease forwards;pointer-events:none}
+.bounce{animation:bounce .6s ease forwards}
+.slidein{animation:slideUp .32s ease forwards}
+.xpfloat{animation:fadeUp 1.4s ease forwards;pointer-events:none;position:fixed;font-weight:800;font-size:16px;color:var(--gold);z-index:999}
 .pulsing{animation:pulse 1.5s ease-in-out infinite}
-button{cursor:pointer;font-family:inherit}
-input{font-family:inherit}
+.streak-glow{animation:streakGlow 2s ease-in-out infinite}
+
+/* ── Cards ── */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:14px}
+.card-white{background:#fff;border:1.5px solid #e8e8f0;border-radius:20px;color:#1a1a2e}
+.card-white .sub{color:#7777aa}
+
+/* ── Buttons ── */
+.btn{border-radius:12px;padding:10px 18px;font-weight:700;font-size:14px;transition:transform .1s,opacity .15s;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--green);color:#fff;border:none;box-shadow:0 4px 0 #45a800}
+.btn-primary:active{box-shadow:0 2px 0 #45a800;transform:translateY(2px)}
+.btn-secondary{background:var(--card2);color:var(--text);border:2px solid var(--border)}
+.btn-danger{background:var(--red);color:#fff;border:none;box-shadow:0 4px 0 #cc2200}
+.btn-danger:active{box-shadow:0 2px 0 #cc2200;transform:translateY(2px)}
+.btn-gold{background:var(--gold);color:#1a1a2e;border:none;box-shadow:0 4px 0 #cc9900}
+.btn-gold:active{box-shadow:0 2px 0 #cc9900;transform:translateY(2px)}
+
+/* ── Level tags ── */
+.tag{display:inline-flex;align-items:center;border-radius:8px;padding:2px 8px;font-size:10px;font-weight:800;letter-spacing:.04em}
+
+/* ── Progress bar ── */
+.pbar-wrap{background:var(--card2);border-radius:8px;height:10px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:8px;transition:width .4s ease;background:var(--green)}
+
+/* ── Nav ── */
+.nav-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:var(--surface);border-top:1.5px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;padding:8px 2px 6px;background:none;border:none;color:var(--text3);font-size:7.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;transition:color .2s;letter-spacing:.02em}
+.nav-btn.active{color:var(--green)}
+.nav-btn .nav-icon{font-size:20px;line-height:1}
+.nav-btn .nav-icon.serif{font-family:'Noto Serif JP',serif;font-size:18px}
+
+/* ── Headers ── */
+.screen-header{display:flex;align-items:center;gap:10px;padding:12px 14px;position:sticky;top:0;z-index:50;background:var(--bg)}
+.header-title{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;flex:1}
+
+/* ── Exercise card styles ── */
+.ex-option{border:2.5px solid var(--border);border-radius:14px;padding:13px 14px;text-align:center;cursor:pointer;transition:all .2s;background:var(--card);font-weight:700;font-size:14px}
+.ex-option:active{transform:scale(.97)}
+.ex-option.correct{background:#d4f5b0;border-color:var(--green);color:#2a7000}
+.ex-option.wrong{background:#ffd5d5;border-color:var(--red);color:#8b0000}
+.ex-option.selected{border-color:var(--blue);background:#d0eeff;color:#004a6e}
+
+/* ── Match tile ── */
+.match-tile{border:2.5px solid var(--border);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .18s;background:var(--card);font-size:13px;font-weight:700;min-height:56px;display:flex;align-items:center;justify-content:center}
+.match-tile.selected{border-color:var(--blue);background:#d0eeff;color:#004a6e;transform:scale(1.04)}
+.match-tile.matched{background:#d4f5b0;border-color:var(--green);color:#2a7000;opacity:.7;cursor:default}
+.match-tile.wrong-flash{border-color:var(--red);background:#ffd5d5;animation:shake .4s ease}
+.match-tile:active{transform:scale(.96)}
+
+/* ── Celebrate ── */
+.celebrate-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
+.celebrate-box{background:var(--card);border-radius:28px;padding:36px 24px;text-align:center;width:100%;max-width:340px;animation:successPop .4s ease forwards}
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall 1.2s ease forwards}
+
+/* ── Scrollbar ── */
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:var(--surface)}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
-#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:14px;background:var(--bg)}
+
+#splash{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:16px;background:var(--bg)}
 </style>
 </head>
 <body>
 <div id="root">
   <div id="splash">
-    <div style="font-size:70px">🎌</div>
-    <h1 style="font-family:serif;font-size:27px;color:#e52222;letter-spacing:2px">日本語先生</h1>
-    <p style="color:#6a6a85;font-size:13px">読み込み中… Loading</p>
+    <div style="font-size:80px">🎌</div>
+    <h1 style="font-family:'Noto Serif JP',serif;font-size:28px;color:#58cc02;letter-spacing:2px">日本語先生</h1>
+    <div style="display:flex;gap:6px;margin-top:4px">
+      <div style="width:8px;height:8px;border-radius:4px;background:#58cc02" class="pulsing"></div>
+      <div style="width:8px;height:8px;border-radius:4px;background:#1cb0f6;animation:pulse 1.5s .3s ease-in-out infinite"></div>
+      <div style="width:8px;height:8px;border-radius:4px;background:#ce82ff;animation:pulse 1.5s .6s ease-in-out infinite"></div>
+    </div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 <script type="text/babel" data-presets="react">
-const {useState,useEffect,useRef,useCallback} = React;
+const {useState,useEffect,useRef,useCallback,useContext,createContext} = React;
 
-const speak = (text, rate=0.78) => {
-  if (!('speechSynthesis' in window)) return;
+// ── localStorage helpers ──
+const LS = {
+  get:(k,def)=>{try{const v=localStorage.getItem(k);return v!=null?JSON.parse(v):def;}catch{return def;}},
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}},
+};
+
+// ── Streak tracking ──
+function initStreak(){
+  const today=new Date().toDateString();
+  const last=LS.get('lastStudied','');
+  const streak=LS.get('streak',0);
+  const yesterday=new Date(Date.now()-864e5).toDateString();
+  if(last===today)return streak;
+  if(last===yesterday)return streak; // still valid, update on study
+  if(last!==today&&last!==yesterday&&streak>0){LS.set('streak',0);return 0;}
+  return streak;
+}
+
+// ── Audio ──
+let audioUnlocked=false;
+const unlockAudio=()=>{if(audioUnlocked)return;audioUnlocked=true;const u=new SpeechSynthesisUtterance('');window.speechSynthesis.speak(u);};
+document.addEventListener('touchstart',unlockAudio,{once:true});
+document.addEventListener('click',unlockAudio,{once:true});
+
+const speak=(text,rate=0.78)=>{
+  if(!('speechSynthesis' in window))return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ja-JP'; u.rate = rate; u.pitch = 1.0;
-  const vx = window.speechSynthesis.getVoices();
-  const jp = vx.find(v => v.lang === 'ja-JP' || v.lang === 'ja');
-  if (jp) u.voice = jp;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ja-JP';u.rate=rate;u.pitch=1.0;
+  const vx=window.speechSynthesis.getVoices();
+  const jp=vx.find(v=>v.lang==='ja-JP'||v.lang==='ja');
+  if(jp)u.voice=jp;
   window.speechSynthesis.speak(u);
 };
-const SpeakBtn = ({text, sz=17}) => (
-  <button onClick={e=>{e.stopPropagation();speak(text);}} title="Listen 🔊"
-    style={{background:'none',border:'none',cursor:'pointer',fontSize:sz,color:'var(--blue)',padding:'3px 5px',lineHeight:1,borderRadius:5,flexShrink:0}}>🔊</button>
+const SpeakBtn=({text,sz=18,color="var(--blue)"})=>(
+  <button onClick={e=>{e.stopPropagation();unlockAudio();speak(text);}}
+    style={{background:'none',border:'none',fontSize:sz,color,padding:'3px 5px',lineHeight:1,cursor:'pointer',flexShrink:0}}>🔊</button>
 );
+
+// ── Emoji lookup (Duolingo-style visual associations) ──
+const E={
+  "はい":"✅","いいえ":"❌","ありがとう":"🙏","すみません":"🙇","こんにちは":"😊",
+  "おはよう":"🌅","おやすみ":"🌙","さようなら":"👋","どうぞ":"🤲","わかりました":"💡",
+  "もう一度":"🔁","ゆっくり":"🐢","どこ":"📍","いくら":"💰",
+  "食べる":"🍽️","飲む":"🥤","見る":"👁️","行く":"🚶","来る":"🏃","話す":"💬",
+  "買う":"🛍️","知る":"🧠","遊ぶ":"🎮","待つ":"⏳","寝る":"😴","起きる":"⏰",
+  "電車":"🚃","駅":"🚉","友達":"👫","学校":"🏫","先生":"👩‍🏫","今日":"📅",
+  "明日":"📆","好き":"❤️","大きい":"🐘","小さい":"🐭","遅れる":"⌛",
+  "決める":"⚖️","確認する":"✔️","練習する":"🏋️","忘れる":"🤔","続ける":"⛓️",
+  "経験":"🌟","気持ち":"💭","予定":"📋","旅行":"✈️","文化":"🎎","健康":"💚",
+  "問題":"❓","安全":"🛡️","影響":"🌊","状況":"📊","必要":"⚠️","解決":"🔧",
+  "関係":"🤝","意見":"💬","努力":"💪","成功":"🏆","失敗":"❌","目標":"🎯",
+  "結果":"📈","提案":"💡","概念":"🧩","批判":"🔍","象徴":"🗿","曖昧":"🌫️",
+  "把握":"🤲","妥協":"🤝","貢献":"🌱","実施":"⚙️","斬新":"✨","尽力":"💪",
+  "懸念":"😟","配慮":"💝","見解":"🔭","模索":"🔍","喫緊":"🚨","俯瞰":"🦅",
+  "示唆":"💡","乖離":"↔️","画期的":"🚀",
+  "パスポート":"🛂","ラジオ":"📻","テレビ":"📺","デパート":"🏬","ジュース":"🧃",
+  "ペン":"🖊️","スーツケース":"🧳","ビール":"🍺","ワイン":"🍷","しごと":"💼",
+  "かんこう":"🗺️","せんせい":"👩‍🏫","たてもの":"🏢","こうえん":"🌳","めがね":"👓",
+  "かさ":"☂️","ぎんこう":"🏦","しんぶん":"📰","はじめまして":"🤝",
+  "たかい":"💰","やすい":"🏷️","ふるい":"🏚️","しずか":"🤫","おいしい":"😋",
+  "うるさい":"📢","とても":"💯","あまり":"😐","まいにち":"🗓️","てんき":"🌤️",
+  "きらい":"💔","かわいい":"🥰","えいが":"🎬","もちろん":"👍","ざんねん":"😔",
+  "それから":"➡️","ばんごはん":"🍱","でんわばんごう":"📞","にちようび":"☀️",
+  "どようび":"🎉","おたんじょうび":"🎂","ほしい":"⭐","かようび":"📅",
+  "ひろい":"🏟️","あかるい":"💡","せまい":"🏠","いえ":"🏡","ちかてつ":"🚇",
+  "でも":"↔️","しゅみ":"🎯","としょかん":"📚","もっと":"➕","すぐ":"⚡",
+  "たいてい":"📊","つもり":"📝","やすみ":"🏖️","なつやすみ":"☀️","ぜんぜん":"🚫",
+  "ときどき":"🔄","はじめて":"🌟","プレゼント":"🎁","かぞく":"👨‍👩‍👧‍👦",
+  "ちち":"👨","はは":"👩","あに":"🧑","あね":"👩","もう":"✅","まだ":"⏳",
+  "こわす":"🔨","われる":"💔","おじゃまします":"🙇","きをつけて":"⚠️",
+  "まちがえる":"❌","るすです":"🏠","はずです":"🤔","せっかく":"😊",
+  "もしも":"🤔","りょこう":"✈️","ほんとう":"💯","たのしみ":"🎊",
+  "いちばん":"🥇","おなじ":"👥","ちがう":"🔀","むかし":"📜",
+  "みぎ":"➡️","ひだり":"⬅️","まっすぐ":"⬆️","かど":"🔄","しんごう":"🚦",
+  "かぜをひく":"🤧","てつだう":"🤝","じょうず":"🌟","という":"💬",
+  "ていねい":"🎩","ために":"🎯","できる":"✅","ちこく":"⌛",
+  "うれしい":"😊","かなしい":"😢","こわい":"😨","はずかしい":"😳",
+  "がんばる":"💪","おうえん":"📣","ところ":"📍","いらっしゃる":"👑",
+  "おっしゃる":"🗣️","めしあがる":"🍽️","らしい":"🤔","みたい":"👀",
+  "のど":"🤒","ねつ":"🌡️","びょうき":"🏥","くすり":"💊","いたい":"🤕",
+  "ぬすむ":"🦹","ほうこく":"📋","でございます":"🎩","まいる":"🚶",
+  "させる":"👉","させられる":"🔄","ずに":"🚫","たびに":"🔁",
+  "おかげで":"🙏","せいで":"😤",
+};
+const lvGrad={beginner:"linear-gradient(135deg,#1a6b3a,#0d4d2a)",n5:"linear-gradient(135deg,#1a3a6b,#0d2a4d)",n4:"linear-gradient(135deg,#6b4d1a,#4d370d)",n3:"linear-gradient(135deg,#6b3a1a,#4d2a0d)",n2:"linear-gradient(135deg,#6b1a1a,#4d0d0d)",n1:"linear-gradient(135deg,#3a1a6b,#2a0d4d)"};
+const lvC={beginner:"#58cc02",n5:"#1cb0f6",n4:"#ffc800",n3:"#ff9600",n2:"#ff4b4b",n1:"#ce82ff"};
+const lvL={beginner:"Beginner",n5:"N5",n4:"N4",n3:"N3",n2:"N2",n1:"N1"};
+const LEVELS=["beginner","n5","n4","n3","n2","n1"];
+
+const Tag=({lv,sm})=>(
+  <span style={{background:lvC[lv]+"22",color:lvC[lv],border:`1.5px solid ${lvC[lv]}55`,borderRadius:7,padding:sm?"1px 6px":"3px 9px",fontSize:sm?9:11,fontWeight:800,flexShrink:0}}>{lvL[lv]}</span>
+);
+
+// ── Celebration confetti ──
+function Confetti(){
+  const colors=['#ff4b4b','#ffc800','#58cc02','#1cb0f6','#ce82ff','#ff9600'];
+  return(<div style={{position:'absolute',inset:0,overflow:'hidden',pointerEvents:'none',borderRadius:28}}>
+    {Array.from({length:24}).map((_,i)=>(
+      <div key={i} className="confetti-piece" style={{left:`${Math.random()*100}%`,top:0,background:colors[i%colors.length],animationDelay:`${Math.random()*.8}s`,animationDuration:`${1+Math.random()*.8}s`,transform:`rotate(${Math.random()*360}deg)`}}/>
+    ))}
+  </div>);
+}
+
+// ── Celebration screen ──
+function CelebrationScreen({score,total,xpEarned,onContinue,label="Lesson Complete!"}){
+  const pct=total>0?Math.round((score/total)*100):0;
+  return(
+    <div className="celebrate-overlay">
+      <div className="celebrate-box" style={{position:'relative',overflow:'hidden'}}>
+        <Confetti/>
+        <div style={{fontSize:56,marginBottom:8}}>{pct>=80?"🏆":pct>=60?"⭐":"💪"}</div>
+        <h2 style={{fontFamily:"'Noto Serif JP',serif",fontSize:22,marginBottom:5,color:"var(--text)"}}>{label}</h2>
+        <div style={{fontSize:42,fontWeight:900,color:"var(--green)",marginBottom:4}}>{pct}%</div>
+        <div style={{color:"var(--text2)",fontSize:13,marginBottom:16}}>{score} of {total} correct</div>
+        <div style={{background:"var(--card2)",borderRadius:11,padding:"9px 16px",marginBottom:18,display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+          <span style={{fontSize:18}}>⚡</span>
+          <span style={{fontWeight:800,fontSize:15,color:"var(--gold)"}}>+{xpEarned} XP earned</span>
+        </div>
+        <button onClick={onContinue} className="btn btn-primary" style={{width:"100%",padding:"14px",fontSize:15,borderRadius:14}}>Continue →</button>
+      </div>
+    </div>
+  );
+}
 
 const HIRA=[
   {c:"あ",r:"a",m:"An A with a curly tail"},{c:"い",r:"i",m:"Two reeds side by side"},
-  {c:"う",r:"u",m:"Puckered lips for U"},{c:"え",r:"e",m:"An E leaning over"},
-  {c:"お",r:"o",m:"A person saying Oh!"},{c:"か",r:"ka",m:"A karate chop"},
-  {c:"き",r:"ki",m:"A key with teeth"},{c:"く",r:"ku",m:"A bird beak, coo"},
+  {c:"う",r:"u",m:"Puckered lips"},{c:"え",r:"e",m:"An E leaning over"},
+  {c:"お",r:"o",m:"Person saying Oh!"},{c:"か",r:"ka",m:"A karate chop"},
+  {c:"き",r:"ki",m:"A key with teeth"},{c:"く",r:"ku",m:"A bird beak"},
   {c:"け",r:"ke",m:"A keg of beer"},{c:"こ",r:"ko",m:"Two parallel lines"},
   {c:"さ",r:"sa",m:"A samurai sword"},{c:"し",r:"shi",m:"A fishing hook"},
   {c:"す",r:"su",m:"A swing going high"},{c:"せ",r:"se",m:"Settling to sit"},
-  {c:"そ",r:"so",m:"A snake going so"},{c:"た",r:"ta",m:"A table, two legs"},
-  {c:"ち",r:"chi",m:"A cheerful bounce"},{c:"つ",r:"tsu",m:"A tsunami wave!"},
+  {c:"そ",r:"so",m:"A snake going so"},{c:"た",r:"ta",m:"A table two legs"},
+  {c:"ち",r:"chi",m:"A cheerful bounce"},{c:"つ",r:"tsu",m:"A tsunami wave"},
   {c:"て",r:"te",m:"A tent stake"},{c:"と",r:"to",m:"A toe with a spike"},
   {c:"な",r:"na",m:"A plant sprouting"},{c:"に",r:"ni",m:"A knee bending"},
   {c:"ぬ",r:"nu",m:"Noodles in a bowl"},{c:"ね",r:"ne",m:"A cat curled up"},
-  {c:"の",r:"no",m:"A no spiral sign"},{c:"は",r:"ha",m:"Haha! Laughing"},
-  {c:"ひ",r:"hi",m:"Hi! A greeting"},{c:"ふ",r:"fu",m:"Mt Fuji peak"},
-  {c:"へ",r:"he",m:"A mountain peak"},{c:"ほ",r:"ho",m:"Ho! Like Santa"},
+  {c:"の",r:"no",m:"A no spiral sign"},{c:"は",r:"ha",m:"Haha laughing"},
+  {c:"ひ",r:"hi",m:"Hi a greeting"},{c:"ふ",r:"fu",m:"Mt Fuji peak"},
+  {c:"へ",r:"he",m:"A mountain peak"},{c:"ほ",r:"ho",m:"Ho like Santa"},
   {c:"ま",r:"ma",m:"Mama face"},{c:"み",r:"mi",m:"Mirror image"},
   {c:"む",r:"mu",m:"A cow going moo"},{c:"め",r:"me",m:"An eye looking out"},
-  {c:"も",r:"mo",m:"More hooks on a line"},{c:"や",r:"ya",m:"A yak with horns"},
-  {c:"ゆ",r:"yu",m:"A yukata fish"},{c:"よ",r:"yo",m:"Yo! A rapper"},
-  {c:"ら",r:"ra",m:"Ra! The sun god"},{c:"り",r:"ri",m:"Two rivers"},
-  {c:"る",r:"ru",m:"A rug loop"},{c:"れ",r:"re",m:"Rewind, loop back"},
+  {c:"も",r:"mo",m:"More hooks on line"},{c:"や",r:"ya",m:"A yak with horns"},
+  {c:"ゆ",r:"yu",m:"A yukata fish"},{c:"よ",r:"yo",m:"Yo a rapper"},
+  {c:"ら",r:"ra",m:"Ra the sun god"},{c:"り",r:"ri",m:"Two rivers flowing"},
+  {c:"る",r:"ru",m:"A rug loop"},{c:"れ",r:"re",m:"Rewind loop back"},
   {c:"ろ",r:"ro",m:"A rope unraveling"},{c:"わ",r:"wa",m:"Water splashing"},
-  {c:"を",r:"wo",m:"Wow, complex shape"},{c:"ん",r:"n",m:"Humming half circle"},
+  {c:"を",r:"wo",m:"Wow complex shape"},{c:"ん",r:"n",m:"Humming half circle"},
 ];
 const KATA=[
   {c:"ア",r:"a",m:"An A-frame house"},{c:"イ",r:"i",m:"I with a lean"},
@@ -100,32 +290,32 @@ const KATA=[
   {c:"サ",r:"sa",m:"Samurai stance"},{c:"シ",r:"shi",m:"Smile with dots"},
   {c:"ス",r:"su",m:"A super S curve"},{c:"セ",r:"se",m:"A sea wave"},
   {c:"ソ",r:"so",m:"A soccer kick"},{c:"タ",r:"ta",m:"Tagging a wall"},
-  {c:"チ",r:"chi",m:"A chicken leg"},{c:"ツ",r:"tsu",m:"A grin, tsu!"},
+  {c:"チ",r:"chi",m:"A chicken leg"},{c:"ツ",r:"tsu",m:"A grin tsu"},
   {c:"テ",r:"te",m:"A TV antenna"},{c:"ト",r:"to",m:"A totem pole"},
   {c:"ナ",r:"na",m:"A nail in wood"},{c:"ニ",r:"ni",m:"Two lines = 2"},
   {c:"ヌ",r:"nu",m:"Nudge with elbow"},{c:"ネ",r:"ne",m:"A necktie"},
   {c:"ノ",r:"no",m:"A diagonal no"},{c:"ハ",r:"ha",m:"Two legs apart"},
   {c:"ヒ",r:"hi",m:"A hill rising up"},{c:"フ",r:"fu",m:"A futon hook"},
-  {c:"ヘ",r:"he",m:"Same as hiragana!"},{c:"ホ",r:"ho",m:"A holy cross"},
+  {c:"ヘ",r:"he",m:"Same as hiragana"},{c:"ホ",r:"ho",m:"A holy cross"},
   {c:"マ",r:"ma",m:"An arrow mark"},{c:"ミ",r:"mi",m:"Three minute lines"},
-  {c:"ム",r:"mu",m:"A mooing cow"},{c:"メ",r:"me",m:"X marks me!"},
+  {c:"ム",r:"mu",m:"A mooing cow"},{c:"メ",r:"me",m:"X marks me"},
   {c:"モ",r:"mo",m:"A plus cross"},{c:"ヤ",r:"ya",m:"A yak horn"},
   {c:"ユ",r:"yu",m:"U shape with lid"},{c:"ヨ",r:"yo",m:"Three shelves"},
   {c:"ラ",r:"ra",m:"A raven foot"},{c:"リ",r:"ri",m:"Two rivers"},
-  {c:"ル",r:"ru",m:"A ruler foot"},{c:"レ",r:"re",m:"An L, re!"},
-  {c:"ロ",r:"ro",m:"A room / box"},{c:"ワ",r:"wa",m:"Water dipper"},
+  {c:"ル",r:"ru",m:"A ruler foot"},{c:"レ",r:"re",m:"An L re"},
+  {c:"ロ",r:"ro",m:"A room box"},{c:"ワ",r:"wa",m:"Water dipper"},
   {c:"ヲ",r:"wo",m:"Like の in kata"},{c:"ン",r:"n",m:"Different angle than シ"},
 ];
 const KANJI=[
-  {c:"日",m:"Sun / Day",on:"ニチ",kun:"ひ",h:"Window with sunlight",ex:"毎日(まいにち) every day",lv:"n5"},
-  {c:"月",m:"Moon / Month",on:"ゲツ",kun:"つき",h:"A crescent moon",ex:"今月(こんげつ) this month",lv:"n5"},
-  {c:"火",m:"Fire",on:"カ",kun:"ひ",h:"Person arms raised in flames",ex:"火曜日 Tuesday",lv:"n5"},
+  {c:"日",m:"Sun / Day",on:"ニチ",kun:"ひ",h:"Window with sunlight through it",ex:"毎日(まいにち) every day",lv:"n5"},
+  {c:"月",m:"Moon / Month",on:"ゲツ",kun:"つき",h:"A crescent moon shape",ex:"今月(こんげつ) this month",lv:"n5"},
+  {c:"火",m:"Fire",on:"カ",kun:"ひ",h:"Person raising arms in flames",ex:"火曜日 Tuesday",lv:"n5"},
   {c:"水",m:"Water",on:"スイ",kun:"みず",h:"Three streams flowing",ex:"水曜日 Wednesday",lv:"n5"},
   {c:"木",m:"Tree / Wood",on:"モク",kun:"き",h:"Tree with roots and branches",ex:"木曜日 Thursday",lv:"n5"},
   {c:"金",m:"Gold / Money",on:"キン",kun:"かね",h:"Gold nuggets underground",ex:"お金(おかね) money",lv:"n5"},
   {c:"山",m:"Mountain",on:"サン",kun:"やま",h:"Three mountain peaks",ex:"富士山 Mt Fuji",lv:"n5"},
   {c:"川",m:"River",on:"セン",kun:"かわ",h:"Three streams flowing down",ex:"川(かわ) river",lv:"n5"},
-  {c:"人",m:"Person",on:"ジン",kun:"ひと",h:"A person walking, legs apart",ex:"日本人 Japanese person",lv:"n5"},
+  {c:"人",m:"Person",on:"ジン",kun:"ひと",h:"A person walking legs apart",ex:"日本人 Japanese person",lv:"n5"},
   {c:"大",m:"Big / Large",on:"ダイ",kun:"おお",h:"Arms outstretched wide",ex:"大学(だいがく) university",lv:"n5"},
   {c:"小",m:"Small",on:"ショウ",kun:"ちい",h:"Tiny dot between two lines",ex:"小学校 elementary school",lv:"n5"},
   {c:"中",m:"Middle / Inside",on:"チュウ",kun:"なか",h:"A line through the center",ex:"中国(ちゅうごく) China",lv:"n5"},
@@ -137,41 +327,48 @@ const KANJI=[
   {c:"語",m:"Language",on:"ゴ",kun:"かた",h:"Words spoken from the mouth",ex:"日本語 Japanese language",lv:"n5"},
   {c:"上",m:"Above / Up",on:"ジョウ",kun:"うえ",h:"A line rising above ground",ex:"上手(じょうず) skilled",lv:"n5"},
   {c:"下",m:"Below / Down",on:"カ",kun:"した",h:"Line descending below ground",ex:"地下(ちか) underground",lv:"n5"},
+  {c:"右",m:"Right",on:"ウ",kun:"みぎ",h:"A hand pointing right",ex:"右(みぎ)に曲がる turn right",lv:"n5"},
+  {c:"左",m:"Left",on:"サ",kun:"ひだり",h:"A hand pointing left",ex:"左(ひだり)の道 left road",lv:"n5"},
+  {c:"口",m:"Mouth",on:"コウ",kun:"くち",h:"A square open mouth",ex:"口(くち)を開ける open mouth",lv:"n5"},
+  {c:"目",m:"Eye",on:"モク",kun:"め",h:"An eye drawn sideways",ex:"目(め)が痛い my eye hurts",lv:"n5"},
+  {c:"手",m:"Hand",on:"シュ",kun:"て",h:"A hand with five fingers",ex:"手(て)を洗う wash hands",lv:"n5"},
   {c:"会",m:"Meet / Gather",on:"カイ",kun:"あ",h:"People gathering under roof",ex:"会社(かいしゃ) company",lv:"n4"},
-  {c:"電",m:"Electricity",on:"デン",kun:"",h:"Rain clouds with lightning bolt",ex:"電話(でんわ) telephone",lv:"n4"},
-  {c:"食",m:"Eat / Food",on:"ショク",kun:"た",h:"A person bowing to eat",ex:"食べ物 food",lv:"n4"},
+  {c:"電",m:"Electricity",on:"デン",kun:"",h:"Rain clouds with lightning",ex:"電話(でんわ) telephone",lv:"n4"},
+  {c:"食",m:"Eat / Food",on:"ショク",kun:"た",h:"A person bowing to eat",ex:"食べ物(たべもの) food",lv:"n4"},
   {c:"読",m:"Read",on:"ドク",kun:"よ",h:"Words sold at a market stall",ex:"読書(どくしょ) reading",lv:"n4"},
   {c:"書",m:"Write",on:"ショ",kun:"か",h:"Calligraphy brush on paper",ex:"書類(しょるい) documents",lv:"n4"},
   {c:"見",m:"See / Look",on:"ケン",kun:"み",h:"Eye on legs going to look",ex:"見物(けんぶつ) sightseeing",lv:"n4"},
   {c:"行",m:"Go",on:"コウ",kun:"い",h:"Person at crossroads moving",ex:"旅行(りょこう) travel",lv:"n4"},
   {c:"来",m:"Come",on:"ライ",kun:"く",h:"Arriving at a crossroads",ex:"来年(らいねん) next year",lv:"n4"},
   {c:"時",m:"Time / Hour",on:"ジ",kun:"とき",h:"Sun-dial at the temple gate",ex:"時間(じかん) time",lv:"n4"},
+  {c:"間",m:"Between / Space",on:"カン",kun:"ま",h:"Sunlight between gate doors",ex:"時間(じかん) duration",lv:"n4"},
   {c:"気",m:"Spirit / Energy",on:"キ",kun:"き",h:"Steam rising from rice",ex:"気持ち(きもち) feeling",lv:"n4"},
+  {c:"話",m:"Talk / Story",on:"ワ",kun:"はな",h:"A tongue speaking",ex:"電話(でんわ) phone",lv:"n4"},
+  {c:"聞",m:"Listen / Ask",on:"ブン",kun:"き",h:"An ear at the gate",ex:"聞く(きく) to listen",lv:"n4"},
+  {c:"思",m:"Think / Feel",on:"シ",kun:"おも",h:"The heart doing the thinking",ex:"思想(しそう) thought",lv:"n3"},
   {c:"働",m:"Work",on:"ドウ",kun:"はたら",h:"Person moving heavy weight",ex:"働く(はたらく) to work",lv:"n3"},
   {c:"考",m:"Think",on:"コウ",kun:"かんが",h:"Old person bent in thought",ex:"考え方 way of thinking",lv:"n3"},
-  {c:"知",m:"Know",on:"チ",kun:"し",h:"Arrow hitting target = knowledge",ex:"知識(ちしき) knowledge",lv:"n3"},
-  {c:"思",m:"Think / Feel",on:"シ",kun:"おも",h:"The heart doing the thinking",ex:"思想(しそう) thought",lv:"n3"},
-  {c:"発",m:"Emit / Depart",on:"ハツ",kun:"",h:"Arrow launching upward = start",ex:"出発(しゅっぱつ) departure",lv:"n3"},
+  {c:"知",m:"Know",on:"チ",kun:"し",h:"Arrow hitting target",ex:"知識(ちしき) knowledge",lv:"n3"},
+  {c:"発",m:"Emit / Depart",on:"ハツ",kun:"",h:"Arrow launching upward",ex:"出発(しゅっぱつ) departure",lv:"n3"},
   {c:"受",m:"Receive",on:"ジュ",kun:"う",h:"Hand receiving from above",ex:"受付(うけつけ) reception",lv:"n3"},
-  {c:"況",m:"Situation",on:"キョウ",kun:"",h:"Water flowing in a situation",ex:"状況(じょうきょう) situation",lv:"n2"},
-  {c:"確",m:"Certain / Confirm",on:"カク",kun:"たし",h:"Bird claw gripping solid",ex:"確認(かくにん) confirmation",lv:"n2"},
+  {c:"確",m:"Certain",on:"カク",kun:"たし",h:"Bird claw gripping solid",ex:"確認(かくにん) confirmation",lv:"n2"},
   {c:"現",m:"Present / Appear",on:"ゲン",kun:"あらわ",h:"Gem appearing from jade",ex:"現在(げんざい) present",lv:"n2"},
   {c:"論",m:"Discuss / Theory",on:"ロン",kun:"",h:"Words organized in container",ex:"議論(ぎろん) debate",lv:"n2"},
   {c:"際",m:"Occasion / Edge",on:"サイ",kun:"きわ",h:"Sacrifice at the very edge",ex:"実際(じっさい) in reality",lv:"n2"},
+  {c:"況",m:"Situation",on:"キョウ",kun:"",h:"Water flowing in situation",ex:"状況(じょうきょう) situation",lv:"n2"},
   {c:"懸",m:"Hang / Concern",on:"ケン",kun:"か",h:"Heart hanging in the balance",ex:"懸念(けねん) concern",lv:"n1"},
   {c:"憂",m:"Grief / Worry",on:"ユウ",kun:"うれ",h:"Heart weighed by heavy rain",ex:"憂慮(ゆうりょ) anxiety",lv:"n1"},
   {c:"勧",m:"Encourage",on:"カン",kun:"すす",h:"Powerful hand urging someone",ex:"勧告(かんこく) recommendation",lv:"n1"},
-  {c:"憤",m:"Anger / Indignation",on:"フン",kun:"いきどお",h:"Heart on fire with rage",ex:"憤慨(ふんがい) indignation",lv:"n1"},
   {c:"醸",m:"Brew / Cultivate",on:"ジョウ",kun:"かも",h:"Fermenting in vessel over time",ex:"醸成(じょうせい) fostering",lv:"n1"},
+  {c:"粛",m:"Solemn / Stern",on:"シュク",kun:"",h:"Brush held with extreme care",ex:"粛々(しゅくしゅく) solemnly",lv:"n1"},
 ];
 
-// ── VOCAB: JLPT levels (no src tag)
 const VOCAB=[
   {jp:"はい",r:"hai",en:"Yes",lv:"beginner",ex:"はい、そうです。Yes, that's right."},
   {jp:"いいえ",r:"iie",en:"No",lv:"beginner",ex:"いいえ、ちがいます。No, that's wrong."},
   {jp:"ありがとう",r:"arigatou",en:"Thank you",lv:"beginner",ex:"ありがとうございます！"},
-  {jp:"すみません",r:"sumimasen",en:"Excuse me / Sorry",lv:"beginner",ex:"すみません！Excuse me!"},
-  {jp:"こんにちは",r:"konnichiwa",en:"Hello",lv:"beginner",ex:"こんにちは！元気ですか？"},
+  {jp:"すみません",r:"sumimasen",en:"Excuse me / Sorry",lv:"beginner",ex:"すみません！"},
+  {jp:"こんにちは",r:"konnichiwa",en:"Hello",lv:"beginner",ex:"こんにちは、元気ですか？"},
   {jp:"おはよう",r:"ohayou",en:"Good morning",lv:"beginner",ex:"おはようございます！"},
   {jp:"おやすみ",r:"oyasumi",en:"Good night",lv:"beginner",ex:"おやすみなさい。"},
   {jp:"さようなら",r:"sayounara",en:"Goodbye",lv:"beginner",ex:"さようなら、またね！"},
@@ -188,7 +385,6 @@ const VOCAB=[
   {jp:"来る",r:"kuru",en:"To come",lv:"n5",ex:"友達が来る。"},
   {jp:"話す",r:"hanasu",en:"To speak",lv:"n5",ex:"日本語を話す。"},
   {jp:"買う",r:"kau",en:"To buy",lv:"n5",ex:"本を買う。"},
-  {jp:"知る",r:"shiru",en:"To know",lv:"n5",ex:"その人を知る。"},
   {jp:"遊ぶ",r:"asobu",en:"To play",lv:"n5",ex:"公園で遊ぶ。"},
   {jp:"待つ",r:"matsu",en:"To wait",lv:"n5",ex:"バスを待つ。"},
   {jp:"寝る",r:"neru",en:"To sleep",lv:"n5",ex:"早く寝る。"},
@@ -203,64 +399,45 @@ const VOCAB=[
   {jp:"好き",r:"suki",en:"Like / Favorite",lv:"n5",ex:"日本語が好きです。"},
   {jp:"大きい",r:"ookii",en:"Big / Large",lv:"n5",ex:"大きい犬ですね。"},
   {jp:"小さい",r:"chiisai",en:"Small",lv:"n5",ex:"小さい猫がいる。"},
-  {jp:"遅れる",r:"okureru",en:"To be late",lv:"n4",ex:"電車が遅れる。"},
-  {jp:"決める",r:"kimeru",en:"To decide",lv:"n4",ex:"場所を決める。"},
-  {jp:"確認する",r:"kakunin suru",en:"To confirm",lv:"n4",ex:"時間を確認する。"},
-  {jp:"練習する",r:"renshuu suru",en:"To practice",lv:"n4",ex:"毎日練習する。"},
   {jp:"忘れる",r:"wasureru",en:"To forget",lv:"n4",ex:"宿題を忘れる。"},
   {jp:"続ける",r:"tsuzukeru",en:"To continue",lv:"n4",ex:"勉強を続ける。"},
   {jp:"経験",r:"keiken",en:"Experience",lv:"n4",ex:"良い経験になった。"},
   {jp:"気持ち",r:"kimochi",en:"Feeling / Mood",lv:"n4",ex:"良い気持ちです。"},
-  {jp:"予定",r:"yotei",en:"Schedule / Plan",lv:"n4",ex:"予定を確認する。"},
   {jp:"旅行",r:"ryokou",en:"Travel",lv:"n4",ex:"旅行が好きです。"},
   {jp:"文化",r:"bunka",en:"Culture",lv:"n4",ex:"日本の文化を学ぶ。"},
   {jp:"健康",r:"kenkou",en:"Health",lv:"n4",ex:"健康が大切です。"},
   {jp:"問題",r:"mondai",en:"Problem / Issue",lv:"n4",ex:"問題を解く。"},
-  {jp:"安全",r:"anzen",en:"Safety / Safe",lv:"n4",ex:"安全な場所。"},
   {jp:"影響",r:"eikyou",en:"Influence",lv:"n3",ex:"環境に影響を与える。"},
-  {jp:"状況",r:"joukyou",en:"Situation",lv:"n3",ex:"状況を確認する。"},
   {jp:"必要",r:"hitsuyou",en:"Necessary",lv:"n3",ex:"パスポートが必要です。"},
   {jp:"解決",r:"kaiketsu",en:"Resolution",lv:"n3",ex:"問題を解決する。"},
-  {jp:"関係",r:"kankei",en:"Relationship",lv:"n3",ex:"良い関係を築く。"},
-  {jp:"意見",r:"iken",en:"Opinion",lv:"n3",ex:"意見を述べる。"},
   {jp:"努力",r:"doryoku",en:"Effort",lv:"n3",ex:"努力が大切だ。"},
   {jp:"成功",r:"seikou",en:"Success",lv:"n3",ex:"成功を目指す。"},
   {jp:"失敗",r:"shippai",en:"Failure",lv:"n3",ex:"失敗から学ぶ。"},
   {jp:"目標",r:"mokuhyou",en:"Goal",lv:"n3",ex:"目標を達成する。"},
   {jp:"結果",r:"kekka",en:"Result",lv:"n3",ex:"良い結果が出た。"},
-  {jp:"提案",r:"teian",en:"Proposal",lv:"n3",ex:"新しい提案をする。"},
-  {jp:"概念",r:"gainen",en:"Concept",lv:"n2",ex:"抽象的な概念。"},
-  {jp:"批判",r:"hihan",en:"Criticism",lv:"n2",ex:"建設的な批判。"},
   {jp:"象徴",r:"shouchou",en:"Symbol",lv:"n2",ex:"富士山は日本の象徴。"},
-  {jp:"曖昧",r:"aimai",en:"Vague / Ambiguous",lv:"n2",ex:"曖昧な返事。"},
-  {jp:"把握",r:"haaku",en:"Grasp / Understand",lv:"n2",ex:"状況を把握する。"},
-  {jp:"妥協",r:"dakyou",en:"Compromise",lv:"n2",ex:"妥協点を見つける。"},
   {jp:"貢献",r:"kouken",en:"Contribution",lv:"n2",ex:"社会に貢献する。"},
   {jp:"実施",r:"jisshi",en:"Implementation",lv:"n2",ex:"計画を実施する。"},
-  {jp:"斬新",r:"zanshin",en:"Innovative",lv:"n1",ex:"斬新なアイデア。"},
-  {jp:"尽力",r:"jinryoku",en:"Best effort",lv:"n1",ex:"尽力します。"},
+  {jp:"把握",r:"haaku",en:"Grasp / Understand",lv:"n2",ex:"状況を把握する。"},
   {jp:"懸念",r:"kenen",en:"Concern",lv:"n1",ex:"懸念を抱く。"},
+  {jp:"尽力",r:"jinryoku",en:"Best effort",lv:"n1",ex:"尽力します。"},
   {jp:"配慮",r:"hairyo",en:"Consideration",lv:"n1",ex:"配慮が必要だ。"},
   {jp:"見解",r:"kenkai",en:"View / Perspective",lv:"n1",ex:"専門家の見解。"},
   {jp:"模索",r:"mosaku",en:"Searching for",lv:"n1",ex:"解決策を模索する。"},
-  {jp:"喫緊",r:"kikkin",en:"Urgent / Pressing",lv:"n1",ex:"喫緊の課題。"},
-  {jp:"俯瞰",r:"fukan",en:"Bird's-eye view",lv:"n1",ex:"問題を俯瞰する。"},
-  {jp:"示唆",r:"shisa",en:"Suggestion / Implication",lv:"n1",ex:"重要なことを示唆する。"},
-  {jp:"乖離",r:"kairi",en:"Divergence / Gap",lv:"n1",ex:"理想と現実の乖離。"},
   {jp:"画期的",r:"kakkiteki",en:"Groundbreaking",lv:"n1",ex:"画期的な発見。"},
-  // ── JFE TEXTBOOK vocab: s=lesson number ──
+  // JFE vocab (s=lesson)
   {jp:"パスポート",r:"pasupooto",en:"Passport",lv:"beginner",s:1,ex:"パスポートを見せてください。"},
-  {jp:"ラジオ",r:"rajio",en:"Radio",lv:"beginner",s:1,ex:"ラジオを聴く。I listen to the radio."},
-  {jp:"テレビ",r:"terebi",en:"Television",lv:"beginner",s:1,ex:"テレビを見る。I watch TV."},
-  {jp:"デパート",r:"depaato",en:"Department store",lv:"beginner",s:1,ex:"デパートで買う。I buy at the department store."},
-  {jp:"ジュース",r:"juusu",en:"Juice",lv:"beginner",s:1,ex:"ジュースを飲む。I drink juice."},
-  {jp:"ペン",r:"pen",en:"Pen",lv:"beginner",s:1,ex:"ペンを貸してください。Please lend me a pen."},
+  {jp:"ラジオ",r:"rajio",en:"Radio",lv:"beginner",s:1,ex:"ラジオを聴く。"},
+  {jp:"テレビ",r:"terebi",en:"Television",lv:"beginner",s:1,ex:"テレビを見る。"},
+  {jp:"デパート",r:"depaato",en:"Department store",lv:"beginner",s:1,ex:"デパートで買う。"},
+  {jp:"ジュース",r:"juusu",en:"Juice",lv:"beginner",s:1,ex:"ジュースを飲む。"},
+  {jp:"ペン",r:"pen",en:"Pen",lv:"beginner",s:1,ex:"ペンを貸してください。"},
   {jp:"スーツケース",r:"suutsukeesu",en:"Suitcase",lv:"beginner",s:1,ex:"スーツケースを開けてください。"},
-  {jp:"ビール",r:"biiru",en:"Beer",lv:"beginner",s:1,ex:"ビールを飲みます。I drink beer."},
-  {jp:"ワイン",r:"wain",en:"Wine",lv:"beginner",s:1,ex:"ワインが好きです。I like wine."},
-  {jp:"しごと",r:"shigoto",en:"Work / Job",lv:"beginner",s:1,ex:"しごとはなんですか。What is your job?"},
-  {jp:"かんこう",r:"kankoo",en:"Sightseeing",lv:"beginner",s:1,ex:"かんこうです。I am sightseeing."},
-  {jp:"せんせい",r:"sensee",en:"Teacher",lv:"n5",s:2,ex:"せんせいはどこですか。Where is the teacher?"},
+  {jp:"ビール",r:"biiru",en:"Beer",lv:"beginner",s:1,ex:"ビールを飲みます。"},
+  {jp:"ワイン",r:"wain",en:"Wine",lv:"beginner",s:1,ex:"ワインが好きです。"},
+  {jp:"しごと",r:"shigoto",en:"Work / Job",lv:"beginner",s:1,ex:"しごとはなんですか。"},
+  {jp:"かんこう",r:"kankoo",en:"Sightseeing",lv:"beginner",s:1,ex:"かんこうです。"},
+  {jp:"せんせい",r:"sensee",en:"Teacher",lv:"n5",s:2,ex:"せんせいはどこですか。"},
   {jp:"たてもの",r:"tatemono",en:"Building",lv:"n5",s:2,ex:"あのたてものはなんですか。"},
   {jp:"こうえん",r:"kooen",en:"Park",lv:"n5",s:2,ex:"こうえんでひるごはんを食べます。"},
   {jp:"めがね",r:"megane",en:"Glasses",lv:"n5",s:2,ex:"めがねをかけています。"},
@@ -268,21 +445,20 @@ const VOCAB=[
   {jp:"ぎんこう",r:"ginkoo",en:"Bank",lv:"n5",s:2,ex:"ぎんこうはどこですか？"},
   {jp:"しんぶん",r:"shinbun",en:"Newspaper",lv:"n5",s:2,ex:"しんぶんを読んでいます。"},
   {jp:"はじめまして",r:"hajimemashite",en:"Nice to meet you",lv:"beginner",s:2,ex:"はじめまして、どうぞよろしく。"},
-  {jp:"たかい",r:"takai",en:"Expensive / Tall",lv:"n5",s:3,ex:"このくつはたかいです。These shoes are expensive."},
+  {jp:"たかい",r:"takai",en:"Expensive / Tall",lv:"n5",s:3,ex:"このくつはたかいです。"},
   {jp:"やすい",r:"yasui",en:"Cheap",lv:"n5",s:3,ex:"このみせはやすいです。"},
   {jp:"ふるい",r:"furui",en:"Old (things)",lv:"n5",s:3,ex:"このほんはふるいです。"},
   {jp:"しずか",r:"shizuka",en:"Quiet / Peaceful",lv:"n5",s:3,ex:"このこうえんはしずかです。"},
   {jp:"おいしい",r:"oishii",en:"Delicious",lv:"n5",s:3,ex:"このりょうりはおいしいです。"},
   {jp:"うるさい",r:"urusai",en:"Noisy / Loud",lv:"n5",s:3,ex:"まちはうるさいです。"},
-  {jp:"とても",r:"totemo",en:"Very",lv:"n5",s:3,ex:"とてもおいしいです。Very delicious."},
+  {jp:"とても",r:"totemo",en:"Very",lv:"n5",s:3,ex:"とてもおいしいです。"},
   {jp:"あまり",r:"amari",en:"Not very (negative)",lv:"n5",s:3,ex:"あまりすきじゃないです。"},
-  {jp:"きらい",r:"kirai",en:"Dislike",lv:"n5",s:4,ex:"さかなはきらいです。I dislike fish."},
+  {jp:"きらい",r:"kirai",en:"Dislike",lv:"n5",s:4,ex:"さかなはきらいです。"},
   {jp:"かわいい",r:"kawaii",en:"Cute / Adorable",lv:"n5",s:4,ex:"このねこはかわいいです。"},
-  {jp:"えいが",r:"eiga",en:"Movie / Film",lv:"n5",s:4,ex:"えいがを見ます。I watch a movie."},
-  {jp:"もちろん",r:"mochiron",en:"Of course",lv:"n5",s:4,ex:"もちろんです！Of course!"},
-  {jp:"ざんねん",r:"zannen",en:"What a pity",lv:"n5",s:4,ex:"ざんねんですね。What a pity!"},
-  {jp:"それから",r:"sorekara",en:"And then",lv:"n5",s:4,ex:"それからどうしましたか。"},
-  {jp:"ばんごはん",r:"bangohan",en:"Dinner",lv:"n5",s:4,ex:"ばんごはんを食べます。I eat dinner."},
+  {jp:"えいが",r:"eiga",en:"Movie / Film",lv:"n5",s:4,ex:"えいがを見ます。"},
+  {jp:"もちろん",r:"mochiron",en:"Of course",lv:"n5",s:4,ex:"もちろんです！"},
+  {jp:"ざんねん",r:"zannen",en:"What a pity",lv:"n5",s:4,ex:"ざんねんですね。"},
+  {jp:"ばんごはん",r:"bangohan",en:"Dinner",lv:"n5",s:4,ex:"ばんごはんを食べます。"},
   {jp:"でんわばんごう",r:"denwa bangoo",en:"Phone number",lv:"n5",s:5,ex:"でんわばんごうはなんですか。"},
   {jp:"にちようび",r:"nichiyoobi",en:"Sunday",lv:"n5",s:5,ex:"にちようびに休みます。"},
   {jp:"どようび",r:"doyoobi",en:"Saturday",lv:"n5",s:5,ex:"どようびに遊びます。"},
@@ -290,286 +466,410 @@ const VOCAB=[
   {jp:"ほしい",r:"hoshii",en:"Want (something)",lv:"n5",s:5,ex:"新しいほんがほしいです。"},
   {jp:"かようび",r:"kayoobi",en:"Tuesday",lv:"n5",s:5,ex:"かようびに来ます。"},
   {jp:"ひろい",r:"hiroi",en:"Spacious / Wide",lv:"n5",s:6,ex:"このへやはひろいです。"},
-  {jp:"あかるい",r:"akarui",en:"Bright / Light",lv:"n5",s:6,ex:"このへやはあかるいです。"},
-  {jp:"せまい",r:"semai",en:"Narrow / Small space",lv:"n5",s:6,ex:"このみちはせまいです。"},
-  {jp:"いえ",r:"ie",en:"House / Home",lv:"n5",s:6,ex:"いえにいます。I am at home."},
+  {jp:"あかるい",r:"akarui",en:"Bright",lv:"n5",s:6,ex:"このへやはあかるいです。"},
+  {jp:"いえ",r:"ie",en:"House / Home",lv:"n5",s:6,ex:"いえにいます。"},
   {jp:"ちかてつ",r:"chikatetsu",en:"Subway",lv:"n5",s:6,ex:"ちかてつで行きます。"},
   {jp:"でも",r:"demo",en:"But / However",lv:"n5",s:6,ex:"すきです。でも、たかいです。"},
-  {jp:"しゅみ",r:"shumi",en:"Hobby / Interest",lv:"n4",s:7,ex:"しゅみはなんですか。What is your hobby?"},
+  {jp:"しゅみ",r:"shumi",en:"Hobby",lv:"n4",s:7,ex:"しゅみはなんですか。"},
   {jp:"としょかん",r:"toshokan",en:"Library",lv:"n4",s:7,ex:"としょかんで本を読みます。"},
   {jp:"もっと",r:"motto",en:"More",lv:"n4",s:7,ex:"もっと日本語を話したい。"},
-  {jp:"すぐ",r:"sugu",en:"Right away / Soon",lv:"n4",s:7,ex:"すぐ来ます。I'll come right away."},
+  {jp:"すぐ",r:"sugu",en:"Right away",lv:"n4",s:7,ex:"すぐ来ます。"},
   {jp:"たいてい",r:"taitei",en:"Usually",lv:"n4",s:7,ex:"たいてい六時に起きます。"},
-  {jp:"つもり",r:"tsumori",en:"Intention / Plan",lv:"n4",s:7,ex:"日本へ行くつもりです。"},
+  {jp:"つもり",r:"tsumori",en:"Intention",lv:"n4",s:7,ex:"日本へ行くつもりです。"},
   {jp:"やすみ",r:"yasumi",en:"Holiday / Break",lv:"n4",s:8,ex:"やすみは何をしますか。"},
   {jp:"なつやすみ",r:"natsuyasumi",en:"Summer vacation",lv:"n4",s:8,ex:"なつやすみはながいです。"},
-  {jp:"ぜんぜん",r:"zenzen",en:"Not at all (negative)",lv:"n4",s:8,ex:"ぜんぜんわかりません。"},
+  {jp:"ぜんぜん",r:"zenzen",en:"Not at all (neg.)",lv:"n4",s:8,ex:"ぜんぜんわかりません。"},
   {jp:"ときどき",r:"tokidoki",en:"Sometimes",lv:"n4",s:8,ex:"ときどき映画を見ます。"},
   {jp:"はじめて",r:"hajimete",en:"For the first time",lv:"n4",s:8,ex:"はじめて日本に来ました。"},
   {jp:"プレゼント",r:"purezento",en:"Gift / Present",lv:"n4",s:9,ex:"プレゼントをもらいました。"},
   {jp:"かぞく",r:"kazoku",en:"Family",lv:"n4",s:9,ex:"かぞくは何人ですか？"},
-  {jp:"ちち",r:"chichi",en:"Father (my own)",lv:"n4",s:9,ex:"ちちはいしゃです。"},
-  {jp:"はは",r:"haha",en:"Mother (my own)",lv:"n4",s:9,ex:"はははせんせいです。"},
+  {jp:"ちち",r:"chichi",en:"Father (own)",lv:"n4",s:9,ex:"ちちはいしゃです。"},
+  {jp:"はは",r:"haha",en:"Mother (own)",lv:"n4",s:9,ex:"はははせんせいです。"},
   {jp:"あに",r:"ani",en:"Older brother (own)",lv:"n4",s:9,ex:"あには大学生です。"},
-  {jp:"あね",r:"ane",en:"Older sister (own)",lv:"n4",s:9,ex:"あねは結婚しています。"},
-  {jp:"もう",r:"moo",en:"Already",lv:"n4",s:10,ex:"もう食べました。I already ate."},
+  {jp:"もう",r:"moo",en:"Already",lv:"n4",s:10,ex:"もう食べました。"},
   {jp:"まだ",r:"mada",en:"Still / Not yet",lv:"n4",s:10,ex:"まだ食べていません。"},
-  {jp:"こわす",r:"kowasu",en:"To break (transitive)",lv:"n4",s:10,ex:"コップをこわしてしまった。"},
-  {jp:"われる",r:"wareru",en:"To break (intransitive)",lv:"n4",s:10,ex:"コップがわれた。"},
-  {jp:"おじゃまします",r:"ojama shimasu",en:"Excuse me for intruding",lv:"n4",s:11,ex:"おじゃまします。(entering a home)"},
-  {jp:"きをつけて",r:"ki o tsukete",en:"Take care / Be careful",lv:"n4",s:11,ex:"きをつけてかえってね。"},
+  {jp:"こわす",r:"kowasu",en:"To break (trans.)",lv:"n4",s:10,ex:"コップをこわした。"},
+  {jp:"おじゃまします",r:"ojama shimasu",en:"Excuse me (entering)",lv:"n4",s:11,ex:"おじゃまします。"},
+  {jp:"きをつけて",r:"ki o tsukete",en:"Take care",lv:"n4",s:11,ex:"きをつけてかえってね。"},
   {jp:"まちがえる",r:"machigaeru",en:"To make a mistake",lv:"n4",s:11,ex:"ばんごうをまちがえました。"},
-  {jp:"るすです",r:"rusu desu",en:"Not at home",lv:"n4",s:11,ex:"ただいまるすです。"},
-  {jp:"はずです",r:"hazu desu",en:"Should be / I expect",lv:"n4",s:12,ex:"もう来ているはずです。"},
-  {jp:"せっかく",r:"sekkaku",en:"Going to the trouble of",lv:"n4",s:12,ex:"せっかくですが、行けません。"},
-  {jp:"もしも",r:"moshimo",en:"If (hypothetical)",lv:"n4",s:12,ex:"もしもてんきがよければ。"},
+  {jp:"はずです",r:"hazu desu",en:"Should be",lv:"n4",s:12,ex:"もう来ているはずです。"},
+  {jp:"せっかく",r:"sekkaku",en:"Going to the trouble",lv:"n4",s:12,ex:"せっかくですが、行けません。"},
   {jp:"りょこう",r:"ryokoo",en:"Trip / Travel",lv:"n4",s:13,ex:"りょこうに行きたいです。"},
-  {jp:"ほんとう",r:"hontoo",en:"Really / Truth",lv:"n4",s:13,ex:"ほんとうですか！Really?!"},
+  {jp:"ほんとう",r:"hontoo",en:"Really / Truth",lv:"n4",s:13,ex:"ほんとうですか！"},
   {jp:"たのしみ",r:"tanoshimi",en:"Looking forward to",lv:"n4",s:13,ex:"たのしみにしています。"},
-  {jp:"いちばん",r:"ichiban",en:"The most / Number one",lv:"n4",s:14,ex:"日本語がいちばん好きです。"},
-  {jp:"おなじ",r:"onaji",en:"Same",lv:"n4",s:14,ex:"おなじです。It is the same."},
+  {jp:"いちばん",r:"ichiban",en:"The most / #1",lv:"n4",s:14,ex:"日本語がいちばん好きです。"},
+  {jp:"おなじ",r:"onaji",en:"Same",lv:"n4",s:14,ex:"おなじです。"},
   {jp:"ちがう",r:"chigau",en:"Different / Wrong",lv:"n4",s:14,ex:"これはちがいます。"},
-  {jp:"むかし",r:"mukashi",en:"Long ago",lv:"n4",s:14,ex:"むかし日本に住んでいました。"},
-  {jp:"みぎ",r:"migi",en:"Right (direction)",lv:"n5",s:15,ex:"みぎに曲がってください。"},
-  {jp:"ひだり",r:"hidari",en:"Left (direction)",lv:"n5",s:15,ex:"ひだりに曲がってください。"},
+  {jp:"みぎ",r:"migi",en:"Right direction",lv:"n5",s:15,ex:"みぎに曲がってください。"},
+  {jp:"ひだり",r:"hidari",en:"Left direction",lv:"n5",s:15,ex:"ひだりに曲がってください。"},
   {jp:"まっすぐ",r:"massugu",en:"Straight ahead",lv:"n5",s:15,ex:"まっすぐ行ってください。"},
-  {jp:"かど",r:"kado",en:"Corner (of street)",lv:"n5",s:15,ex:"あのかどを曲がります。"},
+  {jp:"かど",r:"kado",en:"Corner (street)",lv:"n5",s:15,ex:"あのかどを曲がります。"},
   {jp:"しんごう",r:"shingoo",en:"Traffic light",lv:"n5",s:15,ex:"しんごうを渡ります。"},
   {jp:"かぜをひく",r:"kaze o hiku",en:"Catch a cold",lv:"n4",s:16,ex:"かぜをひいてしまいました。"},
-  {jp:"てつだう",r:"tetsudau",en:"To help / Assist",lv:"n4",s:16,ex:"てつだいましょうか？"},
+  {jp:"てつだう",r:"tetsudau",en:"To help",lv:"n4",s:16,ex:"てつだいましょうか？"},
   {jp:"じょうず",r:"joozu",en:"Skilled / Good at",lv:"n5",s:16,ex:"日本語がじょうずですね！"},
-  {jp:"という",r:"to iu",en:"Called / Named / Meaning",lv:"n3",s:17,ex:"「さくら」という映画を見た。"},
-  {jp:"ていねい",r:"teinee",en:"Polite / Careful",lv:"n4",s:17,ex:"ていねいに話してください。"},
-  {jp:"ために",r:"tame ni",en:"Because of / For purpose",lv:"n3",s:18,ex:"健康のために運動します。"},
+  {jp:"という",r:"to iu",en:"Called / Named",lv:"n3",s:17,ex:"「さくら」という映画を見た。"},
+  {jp:"ていねい",r:"teinee",en:"Polite",lv:"n4",s:17,ex:"ていねいに話してください。"},
+  {jp:"ために",r:"tame ni",en:"For purpose of",lv:"n3",s:18,ex:"健康のために運動します。"},
   {jp:"できる",r:"dekiru",en:"Can do / Possible",lv:"n4",s:18,ex:"日本語が話せます。"},
-  {jp:"ちこく",r:"chikoku",en:"Lateness / Being late",lv:"n4",s:18,ex:"ちこくしてすみません。"},
+  {jp:"ちこく",r:"chikoku",en:"Being late",lv:"n4",s:18,ex:"ちこくしてすみません。"},
   {jp:"うれしい",r:"ureshii",en:"Happy / Glad",lv:"n4",s:19,ex:"プレゼントをもらってうれしい。"},
-  {jp:"かなしい",r:"kanashii",en:"Sad / Sorrowful",lv:"n4",s:19,ex:"わかれてかなしいです。"},
-  {jp:"こわい",r:"kowai",en:"Scary / Frightening",lv:"n4",s:19,ex:"この映画はこわいです。"},
-  {jp:"はずかしい",r:"hazukashii",en:"Embarrassed / Shy",lv:"n4",s:19,ex:"まちがえてはずかしかった。"},
+  {jp:"かなしい",r:"kanashii",en:"Sad",lv:"n4",s:19,ex:"わかれてかなしいです。"},
+  {jp:"こわい",r:"kowai",en:"Scary",lv:"n4",s:19,ex:"この映画はこわいです。"},
+  {jp:"はずかしい",r:"hazukashii",en:"Embarrassed",lv:"n4",s:19,ex:"まちがえてはずかしかった。"},
   {jp:"がんばる",r:"ganbaru",en:"Do your best",lv:"n4",s:20,ex:"もっとがんばります！"},
   {jp:"おうえん",r:"ooen",en:"Cheering / Support",lv:"n4",s:20,ex:"おうえんしています！"},
   {jp:"ところ",r:"tokoro",en:"At the point of",lv:"n4",s:20,ex:"でかけるところです。"},
-  {jp:"いらっしゃる",r:"irassharu",en:"To be/go/come (honorific)",lv:"n3",s:21,ex:"先生はいらっしゃいますか。"},
+  {jp:"いらっしゃる",r:"irassharu",en:"To be (honorific)",lv:"n3",s:21,ex:"先生はいらっしゃいますか。"},
   {jp:"おっしゃる",r:"ossharu",en:"To say (honorific)",lv:"n3",s:21,ex:"先生がおっしゃいました。"},
-  {jp:"めしあがる",r:"meshiagaru",en:"To eat/drink (honorific)",lv:"n3",s:21,ex:"どうぞめしあがってください。"},
-  {jp:"らしい",r:"rashii",en:"Apparently / I hear",lv:"n3",s:22,ex:"あしたはあめらしいです。"},
+  {jp:"めしあがる",r:"meshiagaru",en:"To eat (honorific)",lv:"n3",s:21,ex:"どうぞめしあがってください。"},
+  {jp:"らしい",r:"rashii",en:"Apparently",lv:"n3",s:22,ex:"あしたはあめらしいです。"},
   {jp:"みたい",r:"mitai",en:"Looks like / Seems",lv:"n3",s:22,ex:"ねているみたいです。"},
-  {jp:"のど",r:"nodo",en:"Throat",lv:"n4",s:23,ex:"のどがいたいです。My throat hurts."},
-  {jp:"ねつ",r:"netsu",en:"Fever / Temperature",lv:"n4",s:23,ex:"ねつがあります。I have a fever."},
-  {jp:"びょうき",r:"byooki",en:"Illness / Disease",lv:"n4",s:23,ex:"びょうきになりました。"},
+  {jp:"のど",r:"nodo",en:"Throat",lv:"n4",s:23,ex:"のどがいたいです。"},
+  {jp:"ねつ",r:"netsu",en:"Fever",lv:"n4",s:23,ex:"ねつがあります。"},
+  {jp:"びょうき",r:"byooki",en:"Illness",lv:"n4",s:23,ex:"びょうきになりました。"},
   {jp:"くすり",r:"kusuri",en:"Medicine",lv:"n4",s:23,ex:"くすりを飲んでください。"},
-  {jp:"いたい",r:"itai",en:"Painful / It hurts",lv:"n4",s:23,ex:"あたまがいたいです。"},
+  {jp:"いたい",r:"itai",en:"It hurts",lv:"n4",s:23,ex:"あたまがいたいです。"},
   {jp:"ぬすむ",r:"nusumu",en:"To steal",lv:"n3",s:24,ex:"さいふをぬすまれました。"},
   {jp:"ほうこく",r:"hookoku",en:"Report",lv:"n3",s:24,ex:"けいさつにほうこくします。"},
-  {jp:"でございます",r:"de gozaimasu",en:"Is/am/are (very formal)",lv:"n2",s:25,ex:"ただいまるすでございます。"},
-  {jp:"まいる",r:"mairu",en:"To go/come (humble)",lv:"n3",s:25,ex:"すぐまいります。(humble)"},
-  {jp:"させる",r:"saseru",en:"To make/let someone do",lv:"n3",s:26,ex:"こどもをてつだわせます。"},
-  {jp:"させられる",r:"saserareru",en:"To be made to do",lv:"n3",s:26,ex:"そうじをさせられました。"},
+  {jp:"でございます",r:"de gozaimasu",en:"Is (very formal)",lv:"n2",s:25,ex:"ただいまるすでございます。"},
+  {jp:"まいる",r:"mairu",en:"To go/come (humble)",lv:"n3",s:25,ex:"すぐまいります。"},
+  {jp:"させる",r:"saseru",en:"Make/let do",lv:"n3",s:26,ex:"こどもをてつだわせます。"},
+  {jp:"させられる",r:"saserareru",en:"Be made to do",lv:"n3",s:26,ex:"そうじをさせられました。"},
   {jp:"ずに",r:"zu ni",en:"Without doing",lv:"n3",s:26,ex:"何もいわずにかえりました。"},
-  {jp:"たびに",r:"tabi ni",en:"Every time / Whenever",lv:"n3",s:27,ex:"日本に来るたびにおみやげを買う。"},
+  {jp:"たびに",r:"tabi ni",en:"Every time",lv:"n3",s:27,ex:"日本に来るたびにおみやげを買う。"},
   {jp:"おかげで",r:"okage de",en:"Thanks to",lv:"n3",s:27,ex:"みなさんのおかげで成功しました。"},
-  {jp:"せいで",r:"see de",en:"Because of (negative)",lv:"n3",s:27,ex:"あめのせいで遠足がなくなった。"},
+  {jp:"せいで",r:"see de",en:"Because of (neg.)",lv:"n3",s:27,ex:"あめのせいで遠足がなくなった。"},
 ];
 
-// ── GRAMMAR (JLPT + JFE textbook, tagged with s:N for JFE)
 const GRAMMAR=[
-  {p:"～は ～です",m:"[Topic] is [noun]",ex:"私は学生です。",t:"I am a student.",n:"Basic copula — foundation of Japanese",lv:"n5"},
+  {p:"～は ～です",m:"[Topic] is [noun]",ex:"私は学生です。",t:"I am a student.",n:"Basic copula — foundation of Japanese sentences",lv:"n5"},
   {p:"～が好きです",m:"I like ～",ex:"日本語が好きです。",t:"I like Japanese.",n:"Use が not は with 好き/嫌い",lv:"n5"},
   {p:"～ています",m:"Currently doing ～",ex:"勉強しています。",t:"I am studying.",n:"Present progressive tense",lv:"n5"},
   {p:"～たいです",m:"I want to ～",ex:"日本に行きたいです。",t:"I want to go to Japan.",n:"Add たい to verb stem",lv:"n5"},
   {p:"～ませんか",m:"Shall we ～?",ex:"一緒に食べませんか？",t:"Shall we eat together?",n:"Polite invitation or suggestion",lv:"n5"},
   {p:"～てもいいです",m:"It's okay to ～",ex:"ここに座ってもいいですか？",t:"May I sit here?",n:"Asking for or giving permission",lv:"n5"},
-  {p:"～なければなりません",m:"Must ～ / Have to ～",ex:"薬を飲まなければなりません。",t:"I must take medicine.",n:"Strong obligation — formal register",lv:"n5"},
   {p:"～から / ～ので",m:"Because ～",ex:"雨が降っているので家にいます。",t:"Because it's raining I'm at home.",n:"から=casual; ので=softer/formal",lv:"n5"},
-  {p:"～ようになる",m:"Come to be able to ～",ex:"日本語が話せるようになった。",t:"I became able to speak Japanese.",n:"Gradual change in ability over time",lv:"n4"},
+  {p:"～ようになる",m:"Come to be able to ～",ex:"日本語が話せるようになった。",t:"I became able to speak Japanese.",n:"Gradual change in ability",lv:"n4"},
   {p:"～ために",m:"In order to ～",ex:"日本語を学ぶために来た。",t:"I came in order to learn Japanese.",n:"Purpose clause for deliberate action",lv:"n4"},
   {p:"～てみる",m:"Try doing ～",ex:"新しい食べ物を食べてみた。",t:"I tried eating new food.",n:"Attempt something for the first time",lv:"n4"},
-  {p:"～かもしれない",m:"Might ～ / Perhaps ～",ex:"明日は雨かもしれない。",t:"It might rain tomorrow.",n:"Expressing uncertainty",lv:"n4"},
+  {p:"～かもしれない",m:"Might ～",ex:"明日は雨かもしれない。",t:"It might rain tomorrow.",n:"Expressing uncertainty",lv:"n4"},
   {p:"～てしまう",m:"End up doing ～",ex:"宿題を忘れてしまった。",t:"I ended up forgetting my homework.",n:"Unintended or regrettable action",lv:"n4"},
-  {p:"もう / まだ",m:"Already / Still or Not yet",ex:"もう食べました。まだです。",t:"I already ate. / Not yet.",n:"もう=already(pos), まだ=still/not yet",lv:"n4"},
-  {p:"～ている間に",m:"While ～ is happening",ex:"テレビを見ている間に眠った。",t:"I fell asleep while watching TV.",n:"Action during an ongoing state",lv:"n4"},
-  {p:"～にもかかわらず",m:"Despite ～ / In spite of ～",ex:"雨にもかかわらず出かけた。",t:"I went out despite the rain.",n:"Formal contradiction expression",lv:"n3"},
-  {p:"～に対して",m:"Towards ～ / Regarding ～",ex:"問題に対して意見を述べた。",t:"I gave opinion regarding this issue.",n:"Attitude or action directed at something",lv:"n3"},
-  {p:"～として",m:"As ～ / In capacity of ～",ex:"ALTとして学校で働いている。",t:"I work at school as an ALT.",n:"Indicates a role or position",lv:"n3"},
-  {p:"～わけではない",m:"It's not that ～",ex:"英語が嫌いなわけではない。",t:"It's not that I dislike English.",n:"Partial negation / clarifying misconception",lv:"n3"},
-  {p:"～ものの",m:"Although ～",ex:"行ったものの、何もなかった。",t:"Although I went, there was nothing.",n:"Concession — contrasts expectation",lv:"n3"},
-  {p:"～に際して",m:"On the occasion of ～",ex:"入学に際して準備が必要だ。",t:"Preparation necessary on enrollment.",n:"Formal — used for significant events",lv:"n2"},
-  {p:"～をめぐって",m:"Concerning ～ / Over ～",ex:"この問題をめぐって議論が続く。",t:"Discussion continues over this issue.",n:"Ongoing debate or controversy",lv:"n2"},
+  {p:"もう / まだ",m:"Already / Still not yet",ex:"もう食べました。まだです。",t:"I already ate. / Not yet.",n:"もう=already; まだ=still/not yet",lv:"n4"},
+  {p:"～にもかかわらず",m:"Despite ～",ex:"雨にもかかわらず出かけた。",t:"I went out despite the rain.",n:"Formal contradiction expression",lv:"n3"},
+  {p:"～に対して",m:"Towards ～ / Regarding ～",ex:"問題に対して意見を述べた。",t:"I gave opinion regarding this issue.",n:"Attitude directed at something",lv:"n3"},
+  {p:"～として",m:"As ～",ex:"ALTとして学校で働いている。",t:"I work at school as an ALT.",n:"Indicates a role or position",lv:"n3"},
+  {p:"～わけではない",m:"It's not that ～",ex:"英語が嫌いなわけではない。",t:"It's not that I dislike English.",n:"Partial negation / clarifying",lv:"n3"},
+  {p:"～に際して",m:"On the occasion of ～",ex:"入学に際して準備が必要だ。",t:"Preparation necessary on enrollment.",n:"Formal — significant events",lv:"n2"},
+  {p:"～をめぐって",m:"Concerning ～",ex:"この問題をめぐって議論が続く。",t:"Discussion continues over this issue.",n:"Ongoing debate or controversy",lv:"n2"},
   {p:"～からこそ",m:"Precisely because ～",ex:"日本にいるからこそ意味がある。",t:"Precisely because I'm in Japan.",n:"Strongly emphasizes the key reason",lv:"n2"},
-  {p:"～ずにはいられない",m:"Can't help but ～",ex:"この映画を見ると泣かずにはいられない。",t:"I can't help crying watching this.",n:"Irresistible urge or compulsion",lv:"n2"},
-  {p:"～に先立ち",m:"Prior to ～ / Before ～",ex:"授業に先立ち資料を配布した。",t:"Before class I distributed materials.",n:"Formal — action preceding an event",lv:"n2"},
-  {p:"～に即して",m:"In accordance with ～",ex:"現状に即して判断する。",t:"Judge in accordance with current situation.",n:"Formal / legal / policy contexts",lv:"n1"},
+  {p:"～ずにはいられない",m:"Can't help but ～",ex:"この映画を見ると泣かずにはいられない。",t:"I can't help crying.",n:"Irresistible urge or compulsion",lv:"n2"},
+  {p:"～に先立ち",m:"Prior to ～",ex:"授業に先立ち資料を配布した。",t:"Before class I distributed materials.",n:"Formal — action preceding event",lv:"n2"},
   {p:"～を踏まえて",m:"Based on ～",ex:"調査結果を踏まえて計画を立てる。",t:"Make plans based on survey results.",n:"Formal decision-making language",lv:"n1"},
-  {p:"～いかんにかかわらず",m:"Regardless of ～",ex:"結果のいかんにかかわらず報告する。",t:"Report regardless of the result.",n:"Very formal — dismisses all conditions",lv:"n1"},
+  {p:"～いかんにかかわらず",m:"Regardless of ～",ex:"結果のいかんにかかわらず報告する。",t:"Report regardless of result.",n:"Very formal — dismisses conditions",lv:"n1"},
   {p:"～をもって",m:"With ～ / By means of ～",ex:"本日をもって退職いたします。",t:"I hereby resign as of today.",n:"Used in formal declarations",lv:"n1"},
-  {p:"～を皮切りに",m:"Starting with ～",ex:"東京を皮切りに全国でツアーを行う。",t:"Starting with Tokyo they tour nationwide.",n:"Marks first in a series of events",lv:"n1"},
-  // ── JFE TEXTBOOK grammar: s=lesson ──
-  {p:"これ／それ／あれ／どれ",m:"This / That / That over there / Which",ex:"これはなんですか。",t:"What is this?",n:"Demonstrative pronouns — distance from speaker",lv:"n5",s:1},
-  {p:"～てください",m:"Please do ～",ex:"みせてください。",t:"Please show me.",n:"Polite request using て-form + ください",lv:"n5",s:1},
-  {p:"AのB",m:"B of A / B belonging to A",ex:"私のほんです。",t:"It is my book.",n:"の indicates possession or relationship",lv:"n5",s:2},
-  {p:"この／その／あの／どの",m:"This / That / That over there / Which + noun",ex:"このほんはおもしろいです。",t:"This book is interesting.",n:"Must precede a noun unlike これ/それ/あれ",lv:"n5",s:2},
-  {p:"～は ～が ～です",m:"[Topic] has [subject] that is [adj]",ex:"私はあたまがいたいです。",t:"I have a headache.",n:"Double subject — common for body feelings",lv:"n5",s:2},
-  {p:"とても／あまり",m:"Very / Not very (negative)",ex:"とてもおいしい。あまりすきじゃない。",t:"Very delicious. / I don't like it much.",n:"あまり must pair with a negative predicate",lv:"n5",s:3},
-  {p:"～かったです",m:"Was ～ (past い-adjective)",ex:"むずかしかったです。",t:"It was difficult.",n:"Change い→かった for past tense",lv:"n5",s:4},
-  {p:"～でした",m:"Was ～ (past copula)",ex:"学生でした。",t:"I was a student.",n:"Past tense of です",lv:"n5",s:4},
-  {p:"～ました",m:"Did ～ (polite past verb)",ex:"映画を見ました。",t:"I watched a movie.",n:"Polite past tense of verbs",lv:"n5",s:4},
-  {p:"～ましょう",m:"Let's ～ / Shall we ～",ex:"いっしょに行きましょう。",t:"Let's go together.",n:"Invitation or suggestion — positive tone",lv:"n5",s:4},
-  {p:"～たい",m:"Want to ～",ex:"日本語をはなしたい。",t:"I want to speak Japanese.",n:"Express desire by adding たい to verb stem",lv:"n5",s:5},
-  {p:"～のです／～んです",m:"It is that ～ (explanation/justification)",ex:"あたまがいたいんです。",t:"The thing is, my head hurts.",n:"Explains or justifies — seeks or gives context",lv:"n5",s:6},
-  {p:"でも／けれども／しかし",m:"But / However",ex:"すきです。でも、たかいです。",t:"I like it. But it's expensive.",n:"でも=casual; けれども=written; しかし=formal",lv:"n5",s:6},
-  {p:"～まで",m:"Until ～ / Up to ～",ex:"五時まで待ちます。",t:"I'll wait until 5 o'clock.",n:"Indicates an endpoint in time or space",lv:"n4",s:7},
-  {p:"～ことがある",m:"Have the experience of ～",ex:"日本に行ったことがあります。",t:"I have been to Japan.",n:"Used to express past experience",lv:"n4",s:7},
+  {p:"～を皮切りに",m:"Starting with ～",ex:"東京を皮切りに全国でツアーを行う。",t:"Starting with Tokyo they tour nationwide.",n:"Marks first in a series",lv:"n1"},
+  {p:"これ／それ／あれ／どれ",m:"This / That / That over there / Which",ex:"これはなんですか。",t:"What is this?",n:"Demonstrative pronouns",lv:"n5",s:1},
+  {p:"～てください",m:"Please do ～",ex:"みせてください。",t:"Please show me.",n:"Polite request: て-form + ください",lv:"n5",s:1},
+  {p:"AのB",m:"B of A / B belonging to A",ex:"私のほんです。",t:"It is my book.",n:"の indicates possession",lv:"n5",s:2},
+  {p:"この／その／あの／どの",m:"This/That/That/Which + noun",ex:"このほんはおもしろいです。",t:"This book is interesting.",n:"Must precede a noun",lv:"n5",s:2},
+  {p:"とても／あまり",m:"Very / Not very (negative)",ex:"とてもおいしい。あまりすきじゃない。",t:"Very delicious. / Don't like much.",n:"あまり pairs with negative",lv:"n5",s:3},
+  {p:"～かったです",m:"Was ～ (past い-adj)",ex:"むずかしかったです。",t:"It was difficult.",n:"Change い→かった for past tense",lv:"n5",s:4},
+  {p:"～ました",m:"Did ～ (polite past)",ex:"映画を見ました。",t:"I watched a movie.",n:"Polite past tense of verbs",lv:"n5",s:4},
+  {p:"～ましょう",m:"Let's ～",ex:"いっしょに行きましょう。",t:"Let's go together.",n:"Invitation or suggestion",lv:"n5",s:4},
+  {p:"～たい",m:"Want to ～",ex:"日本語をはなしたい。",t:"I want to speak Japanese.",n:"Add たい to verb stem",lv:"n5",s:5},
+  {p:"～のです／～んです",m:"It is that ～ (explanation)",ex:"あたまがいたいんです。",t:"The thing is my head hurts.",n:"Explains or justifies situation",lv:"n5",s:6},
+  {p:"でも／けれども",m:"But / However",ex:"すきです。でも、たかいです。",t:"I like it. But it's expensive.",n:"でも=casual; けれども=written",lv:"n5",s:6},
+  {p:"～まで",m:"Until ～",ex:"五時まで待ちます。",t:"I'll wait until 5.",n:"Indicates endpoint in time/space",lv:"n4",s:7},
+  {p:"～ことがある",m:"Have experience of ～",ex:"日本に行ったことがあります。",t:"I have been to Japan.",n:"Used to express past experience",lv:"n4",s:7},
   {p:"～つもりです",m:"I intend to ～",ex:"来年、日本語を勉強するつもりです。",t:"I plan to study Japanese next year.",n:"Expresses firm personal intention",lv:"n4",s:7},
-  {p:"～かもしれません",m:"Might ～ / Perhaps ～",ex:"あしたはあめかもしれません。",t:"It might rain tomorrow.",n:"Formal version of ～かもしれない",lv:"n4",s:7},
-  {p:"～ながら",m:"While doing ～",ex:"音楽をきながら勉強します。",t:"I study while listening to music.",n:"Two actions simultaneously — same subject",lv:"n4",s:8},
-  {p:"AよりBのほうが",m:"B is more ～ than A",ex:"電車よりバスのほうがやすいです。",t:"The bus is cheaper than the train.",n:"Basic Japanese comparison structure",lv:"n4",s:8},
+  {p:"～ながら",m:"While doing ～",ex:"音楽をきながら勉強します。",t:"I study while listening to music.",n:"Two simultaneous actions",lv:"n4",s:8},
+  {p:"AよりBのほうが",m:"B is more ～ than A",ex:"電車よりバスのほうがやすい。",t:"The bus is cheaper than the train.",n:"Basic comparison structure",lv:"n4",s:8},
   {p:"～と思います",m:"I think ～",ex:"いいとおもいます。",t:"I think it's good.",n:"Stating an opinion politely",lv:"n4",s:8},
-  {p:"あげる／くれる／もらう",m:"Give (outward) / Give (inward) / Receive",ex:"友達に本をあげました。",t:"I gave my friend a book.",n:"あげる=give out; くれる=give to me; もらう=receive",lv:"n4",s:9},
-  {p:"～くなる／～になる",m:"Become ～ (change of state)",ex:"寒くなりました。上手になりました。",t:"It became cold. I became skilled.",n:"くなる for い-adj; になる for な-adj/nouns",lv:"n4",s:9},
-  {p:"～ておく",m:"Do ～ in advance",ex:"予約しておきます。",t:"I'll make a reservation in advance.",n:"Action done in preparation for later",lv:"n4",s:11},
-  {p:"～ずつ",m:"Each / At a time",ex:"一日に三回ずつ飲んでください。",t:"Please take it 3 times a day.",n:"Indicates equal distribution or intervals",lv:"n4",s:11},
-  {p:"～はずです",m:"It should be ～",ex:"もう来ているはずです。",t:"They should have come already.",n:"Based on expectation or logical deduction",lv:"n4",s:12},
-  {p:"～すぎる",m:"Too ～ / Excessively ～",ex:"食べすぎてしまいました。",t:"I ate too much.",n:"Add すぎる to verb stem or adj stem",lv:"n4",s:12},
-  {p:"～ことにする",m:"Decide to ～",ex:"毎日運動することにしました。",t:"I decided to exercise every day.",n:"A decision made by oneself",lv:"n4",s:12},
-  {p:"～たら",m:"If / When ～",ex:"日本に行ったらすしを食べます。",t:"If I go to Japan I'll eat sushi.",n:"Conditional for single or hypothetical events",lv:"n4",s:12},
-  {p:"～かどうか",m:"Whether or not ～",ex:"行くかどうかわかりません。",t:"I don't know whether I'll go.",n:"Embedding a yes/no question as indirect speech",lv:"n4",s:13},
-  {p:"Aがいちばん～",m:"A is the most ～",ex:"日本語がいちばんたのしいです。",t:"Japanese is the most enjoyable.",n:"Superlative structure in Japanese",lv:"n4",s:14},
-  {p:"～そうです (hearsay)",m:"I heard that ～",ex:"あした雨が降るそうです。",t:"I heard that it will rain tomorrow.",n:"Reporting second-hand information",lv:"n4",s:14},
-  {p:"～だけ / ～ばかり",m:"Only / Nothing but",ex:"これだけください。ゲームばかりしている。",t:"Just this. / Nothing but games.",n:"だけ=just/only; ばかり=excessive nuance",lv:"n3",s:15},
-  {p:"～のに",m:"Even though ～",ex:"がんばったのに、しっぱいした。",t:"Even though I tried hard, I failed.",n:"Expresses disappointment or contradiction",lv:"n3",s:15},
-  {p:"～ほうがいい",m:"It would be better to ～",ex:"早く寝たほうがいいです。",t:"You'd better sleep early.",n:"Advice — use past verb form + ほうがいい",lv:"n3",s:16},
-  {p:"～てあげる／もらう／くれる",m:"Do ～ for someone",ex:"友達のかばんを持ってあげた。",t:"I carried my friend's bag for them.",n:"Directional giving/receiving applied to actions",lv:"n3",s:16},
+  {p:"あげる／くれる／もらう",m:"Give (out) / Give (in) / Receive",ex:"友達に本をあげました。",t:"I gave my friend a book.",n:"Direction of giving matters in Japanese",lv:"n4",s:9},
+  {p:"～くなる／～になる",m:"Become ～",ex:"寒くなりました。上手になりました。",t:"It became cold. I became skilled.",n:"くなる for い-adj; になる for な-adj",lv:"n4",s:9},
+  {p:"～ておく",m:"Do ～ in advance",ex:"予約しておきます。",t:"I'll make a reservation in advance.",n:"Action done in preparation",lv:"n4",s:11},
+  {p:"～はずです",m:"It should be ～",ex:"もう来ているはずです。",t:"They should have come already.",n:"Based on logical expectation",lv:"n4",s:12},
+  {p:"～すぎる",m:"Too ～ / Excessively ～",ex:"食べすぎてしまいました。",t:"I ate too much.",n:"Add すぎる to verb/adj stem",lv:"n4",s:12},
+  {p:"～たら",m:"If / When ～",ex:"日本に行ったらすしを食べます。",t:"If I go to Japan I'll eat sushi.",n:"Conditional for single/hypothetical events",lv:"n4",s:12},
+  {p:"～かどうか",m:"Whether or not ～",ex:"行くかどうかわかりません。",t:"I don't know whether I'll go.",n:"Embedding yes/no as indirect speech",lv:"n4",s:13},
+  {p:"Aがいちばん～",m:"A is the most ～",ex:"日本語がいちばんたのしい。",t:"Japanese is the most enjoyable.",n:"Superlative structure in Japanese",lv:"n4",s:14},
+  {p:"～そうです (hearsay)",m:"I heard that ～",ex:"あした雨が降るそうです。",t:"I heard it will rain tomorrow.",n:"Reporting second-hand information",lv:"n4",s:14},
+  {p:"～だけ / ～ばかり",m:"Only / Nothing but",ex:"これだけください。ゲームばかりしている。",t:"Just this. / Nothing but games.",n:"だけ=just; ばかり=excessive nuance",lv:"n3",s:15},
+  {p:"～のに",m:"Even though ～",ex:"がんばったのに、しっぱいした。",t:"Even though I tried hard, I failed.",n:"Expresses disappointment",lv:"n3",s:15},
+  {p:"～ほうがいい",m:"It would be better to ～",ex:"早く寝たほうがいいです。",t:"You'd better sleep early.",n:"Advice — past verb form + ほうがいい",lv:"n3",s:16},
   {p:"XというY",m:"Y called/named X",ex:"「さくら」という映画を見た。",t:"I watched a movie called Sakura.",n:"Used to name or define something",lv:"n3",s:17},
   {p:"～てほしい",m:"I want you to ～",ex:"もっと話してほしい。",t:"I want you to talk more.",n:"Desire for someone else to do something",lv:"n3",s:17},
-  {p:"～たり ～たり",m:"Doing things like ～ and ～",ex:"映画を見たり本を読んだりします。",t:"I do things like watch movies and read.",n:"Lists representative activities — not exhaustive",lv:"n3",s:18},
-  {p:"～ようにする",m:"Make effort to ～",ex:"毎日運動するようにしています。",t:"I make an effort to exercise every day.",n:"Ongoing effort — distinct from ことにする",lv:"n3",s:18},
-  {p:"～しか ～ない",m:"Nothing but / Only (negative)",ex:"百円しか持っていない。",t:"I only have 100 yen.",n:"しか must always pair with a negative predicate",lv:"n3",s:19},
-  {p:"～ば conditional",m:"If ～, then ～",ex:"早く行けば、間に合います。",t:"If you go early you'll make it in time.",n:"Hypothetical conditional — often for advice",lv:"n3",s:20},
-  {p:"お～になる / お～します",m:"Respectful / Humble verb",ex:"先生はいつお帰りになりますか。",t:"When will the teacher return?",n:"お+stem+になる=honorific; お+stem+します=humble",lv:"n3",s:21},
-  {p:"～そう (appearance)",m:"Looks like ～",ex:"おいしそうですね。",t:"That looks delicious!",n:"Add そう to adj/verb stem — describes appearance",lv:"n3",s:22},
-  {p:"～らしい",m:"Apparently ～",ex:"あした台風が来るらしい。",t:"Apparently a typhoon is coming tomorrow.",n:"Information from an external source",lv:"n3",s:22},
-  {p:"～なければならない",m:"Must ～",ex:"薬を飲まなければなりません。",t:"I must take medicine.",n:"Strong obligation — casually ～なきゃ",lv:"n4",s:23},
+  {p:"～たり ～たり",m:"Doing things like ～ and ～",ex:"映画を見たり本を読んだりします。",t:"I watch movies and read books etc.",n:"Lists representative activities",lv:"n3",s:18},
+  {p:"～しか ～ない",m:"Only (negative)",ex:"百円しか持っていない。",t:"I only have 100 yen.",n:"しか must pair with negative",lv:"n3",s:19},
+  {p:"～ば conditional",m:"If ～",ex:"早く行けば、間に合います。",t:"If you go early you'll make it.",n:"Hypothetical conditional",lv:"n3",s:20},
+  {p:"お～になる / お～します",m:"Respectful / Humble verb",ex:"先生はいつお帰りになりますか。",t:"When will the teacher return?",n:"Keigo honorific/humble verb forms",lv:"n3",s:21},
+  {p:"～そう (appearance)",m:"Looks like ～",ex:"おいしそうですね。",t:"That looks delicious!",n:"Add そう to adj/verb stem",lv:"n3",s:22},
+  {p:"～らしい",m:"Apparently ～",ex:"あした台風が来るらしい。",t:"Apparently a typhoon is coming.",n:"From an external source",lv:"n3",s:22},
+  {p:"～なければならない",m:"Must ～",ex:"薬を飲まなければなりません。",t:"I must take medicine.",n:"Strong obligation",lv:"n4",s:23},
   {p:"～なくてもいい",m:"Don't have to ～",ex:"来なくてもいいですよ。",t:"You don't have to come.",n:"Permission not to do something",lv:"n4",s:23},
-  {p:"Passive ～られる",m:"To be done to / have done to you",ex:"雨に降られました。",t:"I was caught in the rain.",n:"Japanese passive often implies inconvenience",lv:"n3",s:24},
-  {p:"～ように (reporting)",m:"Report that someone should ～",ex:"早く来るように言いました。",t:"I told them to come early.",n:"Reporting a request or command indirectly",lv:"n3",s:24},
+  {p:"Passive ～られる",m:"To be done to",ex:"雨に降られました。",t:"I was caught in the rain.",n:"Japanese passive often implies inconvenience",lv:"n3",s:24},
+  {p:"～ように (reporting)",m:"Report someone should ～",ex:"早く来るように言いました。",t:"I told them to come early.",n:"Reporting a request indirectly",lv:"n3",s:24},
   {p:"～ても / ～でも",m:"Even if ～",ex:"雨が降っても行きます。",t:"Even if it rains I will go.",n:"Result holds regardless of condition",lv:"n3",s:25},
-  {p:"～させる (causative)",m:"Make / let someone do ～",ex:"子供を寝かせます。",t:"I put the child to sleep.",n:"Group1→わせる; Group2→させる",lv:"n3",s:26},
-  {p:"～させてください",m:"Please let me ～",ex:"話をさせてください。",t:"Please let me speak.",n:"Requesting permission to do something",lv:"n3",s:26},
-  {p:"～たびに",m:"Every time ～",ex:"日本に来るたびにおみやげを買う。",t:"Every time I come to Japan I buy souvenirs.",n:"Action that always happens with recurring trigger",lv:"n3",s:27},
-  {p:"～おかげで",m:"Thanks to ～",ex:"みなさんのおかげで成功しました。",t:"Thanks to everyone I succeeded.",n:"Positive outcome attributed to someone",lv:"n3",s:27},
+  {p:"～させる (causative)",m:"Make / let do ～",ex:"子供を寝かせます。",t:"I put the child to sleep.",n:"Group1→わせる; Group2→させる",lv:"n3",s:26},
+  {p:"～させてください",m:"Please let me ～",ex:"話をさせてください。",t:"Please let me speak.",n:"Requesting permission",lv:"n3",s:26},
+  {p:"～たびに",m:"Every time ～",ex:"日本に来るたびにおみやげを買う。",t:"Every time I come I buy souvenirs.",n:"Recurring trigger → recurring action",lv:"n3",s:27},
+  {p:"～おかげで",m:"Thanks to ～",ex:"みなさんのおかげで成功しました。",t:"Thanks to everyone I succeeded.",n:"Positive outcome attributed to cause",lv:"n3",s:27},
   {p:"～せいで",m:"Because of ～ (negative)",ex:"あなたのせいで遅れました。",t:"Because of you I was late.",n:"Negative outcome — blames a cause",lv:"n3",s:27},
 ];
 
 const SENTENCES=[
   {words:["私は","日本語を","勉強します"],t:"I study Japanese.",hint:"Subject は + Object を + Verb",lv:"n5"},
-  {words:["毎日","学校へ","行きます"],t:"I go to school every day.",hint:"Frequency + Destination へ + Verb",lv:"n5"},
+  {words:["毎日","学校へ","行きます"],t:"I go to school every day.",hint:"Frequency + Place へ + Verb",lv:"n5"},
   {words:["友達と","映画を","見ました"],t:"I watched a movie with a friend.",hint:"With と + Object を + Past Verb",lv:"n5"},
   {words:["日本の","食べ物が","好きです"],t:"I like Japanese food.",hint:"Modifier の + Subject が + Predicate",lv:"n5"},
   {words:["来週","東京へ","旅行します"],t:"I will travel to Tokyo next week.",hint:"Time + Place へ + Verb",lv:"n5"},
   {words:["先生は","英語を","教えています"],t:"The teacher is teaching English.",hint:"Subject は + Object を + ～ています",lv:"n4"},
-  {words:["この本は","とても","おもしろいです"],t:"This book is very interesting.",hint:"Subject は + Adverb + い-Adjective",lv:"n4"},
+  {words:["この本は","とても","おもしろいです"],t:"This book is very interesting.",hint:"Subject は + Adverb + Adjective",lv:"n4"},
   {words:["ALTとして","学校で","働いています"],t:"I work at school as an ALT.",hint:"As として + Place で + Progressive",lv:"n4"},
   {words:["福岡は","とても","住みやすいです"],t:"Fukuoka is very easy to live in.",hint:"Topic は + Adverb + ～やすい",lv:"n4"},
-  {words:["雨が","降っているから","家にいます"],t:"Because it's raining I'm at home.",hint:"Reason ～から + Result clause",lv:"n4"},
-  {words:["問題を","解決するために","努力します"],t:"I work hard in order to solve the problem.",hint:"Object + Purpose ために + Verb",lv:"n3"},
-  {words:["経験を","踏まえて","計画を立てます"],t:"I make plans based on my experience.",hint:"Noun を踏まえて = based on [N2 formal]",lv:"n2"},
+  {words:["雨が","降っているから","家にいます"],t:"Because it's raining I'm at home.",hint:"Reason ～から + Result",lv:"n4"},
+  {words:["問題を","解決するために","努力します"],t:"I work hard to solve the problem.",hint:"Object + ために + Verb",lv:"n3"},
+  {words:["経験を","踏まえて","計画を立てます"],t:"I make plans based on experience.",hint:"Noun を踏まえて = based on [N2]",lv:"n2"},
 ];
 
 const JFE_META=[
-  {n:1,title:"Arrivals & First Meeting",lvl:"beginner",topic:"Demonstratives (これ/それ/あれ) · Requests (～てください)",icon:"✈️"},
-  {n:2,title:"People & Places",lvl:"n5",topic:"Possession (AのB) · この/その/あの/どの",icon:"🏙️"},
-  {n:3,title:"Describing Things",lvl:"n5",topic:"Adjectives · Location Particles · とても/あまり",icon:"💬"},
-  {n:4,title:"Plans & Past Events",lvl:"n5",topic:"～ましょう · Past tense (～かった/～でした/～ました)",icon:"📅"},
-  {n:5,title:"Dates & Numbers",lvl:"n5",topic:"Days of the week · ～たい · ～から/ので",icon:"📞"},
-  {n:6,title:"Home & Explanations",lvl:"n5",topic:"～のです/～んです · でも/けれども/しかし",icon:"🏠"},
-  {n:7,title:"Hobbies & Intentions",lvl:"n4",topic:"～まで · ～ことがある · ～つもりです · ～かもしれません",icon:"🎯"},
-  {n:8,title:"Comparisons & Opinions",lvl:"n4",topic:"～ながら · AよりBのほうが · ～と思います",icon:"⚖️"},
-  {n:9,title:"Giving & Receiving",lvl:"n4",topic:"あげる/くれる/もらう · ～くなる/～になる",icon:"🎁"},
-  {n:10,title:"Changes of State",lvl:"n4",topic:"もう/まだ · ～てしまう · Transitive/Intransitive pairs",icon:"🔄"},
-  {n:11,title:"Visiting & Phoning",lvl:"n4",topic:"～ずつ · ～ておく · ～までに · Phone expressions",icon:"📱"},
-  {n:12,title:"Expectations & Decisions",lvl:"n4",topic:"～はずです · ～ことにする · ～すぎる · ～たら",icon:"🤔"},
-  {n:13,title:"Going Places",lvl:"n4",topic:"～に行く/来る · ～てみる · ～かどうか",icon:"🗺️"},
-  {n:14,title:"Comparison & Time",lvl:"n4",topic:"～とき · ～そうです (hearsay) · Aがいちばん",icon:"🏆"},
-  {n:15,title:"Restrictions & Directions",lvl:"n3",topic:"～だけ/ばかり · ～のに · Giving directions",icon:"🧭"},
-  {n:16,title:"Advice & Favors",lvl:"n3",topic:"～ほうがいい · ～てあげる/もらう/くれる",icon:"💡"},
-  {n:17,title:"Requests & Naming",lvl:"n3",topic:"～てほしい · XというY · ～ていただきたい",icon:"🙏"},
-  {n:18,title:"Reasons & Alternation",lvl:"n3",topic:"～ために · ～たり～たり · できる · ～ようになる",icon:"🌀"},
-  {n:19,title:"Feelings & Limitations",lvl:"n3",topic:"Emotions vocabulary · ～しか～ない",icon:"💭"},
-  {n:20,title:"Intentions & Conditions",lvl:"n3",topic:"～と思う (volitional) · ～ところ · ～ば conditional",icon:"🎯"},
-  {n:21,title:"Honorific Language",lvl:"n3",topic:"お～になる · お～します · Keigo",icon:"🎩"},
-  {n:22,title:"Appearance & Hearsay",lvl:"n3",topic:"～そう · ～よう · ～らしい · ～みたい",icon:"👀"},
-  {n:23,title:"Obligation & Health",lvl:"n4",topic:"～なければならない · ～なくてもいい · Illness vocabulary",icon:"🏥"},
-  {n:24,title:"Passive Voice",lvl:"n3",topic:"Passive form (～られる) · ～ように (reporting)",icon:"📢"},
-  {n:25,title:"Formal Respect",lvl:"n3",topic:"Respectful language · ～ても/でも (even if)",icon:"🎌"},
-  {n:26,title:"Causative Form",lvl:"n3",topic:"～させる · ～させられる · ～させてください",icon:"⚡"},
-  {n:27,title:"Review & Composition",lvl:"n3",topic:"～たびに · ～おかげで · ～せいで",icon:"✍️"},
+  {n:1,title:"Arrivals",lvl:"beginner",topic:"Demonstratives · Requests (～てください)",icon:"✈️"},
+  {n:2,title:"People & Places",lvl:"n5",topic:"Possession (AのB) · この/その/あの",icon:"🏙️"},
+  {n:3,title:"Describing Things",lvl:"n5",topic:"Adjectives · とても/あまり",icon:"💬"},
+  {n:4,title:"Plans & Past",lvl:"n5",topic:"～ましょう · Past tense",icon:"📅"},
+  {n:5,title:"Dates & Numbers",lvl:"n5",topic:"Days of week · ～たい",icon:"📞"},
+  {n:6,title:"Home Life",lvl:"n5",topic:"～のです · でも/けれども",icon:"🏠"},
+  {n:7,title:"Hobbies",lvl:"n4",topic:"～まで · ～つもりです",icon:"🎯"},
+  {n:8,title:"Comparisons",lvl:"n4",topic:"～ながら · ～より · ～と思います",icon:"⚖️"},
+  {n:9,title:"Giving & Receiving",lvl:"n4",topic:"あげる/くれる/もらう",icon:"🎁"},
+  {n:10,title:"Changes of State",lvl:"n4",topic:"もう/まだ · ～てしまう",icon:"🔄"},
+  {n:11,title:"Visiting & Phoning",lvl:"n4",topic:"～ておく · phone expressions",icon:"📱"},
+  {n:12,title:"Expectations",lvl:"n4",topic:"～はずです · ～すぎる · ～たら",icon:"🤔"},
+  {n:13,title:"Going Places",lvl:"n4",topic:"～てみる · ～かどうか",icon:"🗺️"},
+  {n:14,title:"Comparison",lvl:"n4",topic:"～そうです · Aがいちばん",icon:"🏆"},
+  {n:15,title:"Directions",lvl:"n3",topic:"～だけ/ばかり · ～のに",icon:"🧭"},
+  {n:16,title:"Advice & Favors",lvl:"n3",topic:"～ほうがいい · ～てあげる",icon:"💡"},
+  {n:17,title:"Requests & Names",lvl:"n3",topic:"～てほしい · XというY",icon:"🙏"},
+  {n:18,title:"Reasons",lvl:"n3",topic:"～ために · ～たり～たり",icon:"🌀"},
+  {n:19,title:"Feelings",lvl:"n3",topic:"Emotions · ～しか～ない",icon:"💭"},
+  {n:20,title:"Intentions",lvl:"n3",topic:"～ところ · ～ば conditional",icon:"🎯"},
+  {n:21,title:"Honorific Language",lvl:"n3",topic:"お～になる · Keigo",icon:"🎩"},
+  {n:22,title:"Appearance & Hearsay",lvl:"n3",topic:"～そう · ～らしい · ～みたい",icon:"👀"},
+  {n:23,title:"Obligation & Health",lvl:"n4",topic:"～なければならない · Illness",icon:"🏥"},
+  {n:24,title:"Passive Voice",lvl:"n3",topic:"～られる · ～ように",icon:"📢"},
+  {n:25,title:"Formal Respect",lvl:"n3",topic:"Respectful forms · ～ても",icon:"🎌"},
+  {n:26,title:"Causative Form",lvl:"n3",topic:"～させる · ～させられる",icon:"⚡"},
+  {n:27,title:"Review",lvl:"n3",topic:"～たびに · ～おかげで · ～せいで",icon:"✍️"},
 ];
 
-const lvC={beginner:"#3db87a",n5:"#5b9cf6",n4:"#e6b45a",n3:"#e89c3a",n2:"#e52222",n1:"#9b7fe8"};
-const lvL={beginner:"Beginner",n5:"N5",n4:"N4",n3:"N3",n2:"N2",n1:"N1"};
-const LEVELS=["beginner","n5","n4","n3","n2","n1"];
+// ── Shared helpers ──
+const getEmoji=(jp,lv)=>E[jp]||({beginner:"🌱",n5:"⭐",n4:"🌟",n3:"💫",n2:"🔥",n1:"🏆"}[lv]||"📖");
+const gV=(n)=>VOCAB.filter(v=>v.s===n);
+const gG=(n)=>GRAMMAR.filter(g=>g.s===n);
+const jlptVocab=(lv)=>VOCAB.filter(v=>v.lv===lv&&!v.s);
 
-const Tag=({lv})=>(
-  <span style={{background:lvC[lv]+"22",color:lvC[lv],border:`1px solid ${lvC[lv]}44`,borderRadius:6,padding:"2px 7px",fontSize:10,fontWeight:700,flexShrink:0}}>{lvL[lv]}</span>
-);
-const Btn=({onClick,children,bg="var(--card)",color="var(--soft)",style={}})=>(
-  <button onClick={onClick} style={{background:bg,border:`1px solid ${bg==="var(--card)"?"var(--border)":bg+"88"}`,borderRadius:8,padding:"7px 13px",color,fontSize:12,fontWeight:600,cursor:"pointer",fontFamily:"'DM Sans',sans-serif",...style}}>
-    {children}
-  </button>
-);
-const cs={
-  card:{background:"var(--card)",border:"1px solid var(--border)",borderRadius:14,padding:"13px 13px"},
-};
-
-// ══════════════════════════════════════
-// HOME SCREEN
-// ══════════════════════════════════════
-function HomeScreen({xp,streak,fcDone,setScreen}){
-  const descs={beginner:"Greetings, survival phrases & katakana",n5:"Core vocab, basic kanji & grammar",n4:"Verb forms, 1500 words & key patterns",n3:"Complex grammar, 3750 words & reading",n2:"Business Japanese & 6000 vocab",n1:"Native-level mastery, 10000+ words"};
+// ── Visual Flashcard Component (Duolingo-style) ──
+function PictureCard({card, flipped, onFlip, onPrev, onNext, showRating, onRate, cardNum, total}){
+  const emoji=getEmoji(card.jp,card.lv);
+  const bg=lvGrad[card.lv]||lvGrad.n5;
   return(
-    <div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-      <div style={{textAlign:"center",padding:"18px 0 16px"}}>
-        <div style={{fontSize:48,marginBottom:5}}>🎌</div>
-        <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:23,marginBottom:3}}>日本語先生</h1>
-        <p style={{color:"var(--muted)",fontSize:11}}>Nihongo Sensei · Japanese for Everyone</p>
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+        <Tag lv={card.lv}/>
+        <span style={{color:"var(--text2)",fontSize:12,fontWeight:700}}>{cardNum} / {total}</span>
       </div>
-      <div style={{display:"flex",gap:7,marginBottom:16}}>
-        {[{l:"XP",v:xp,c:"var(--gold)"},{l:"Streak",v:`${streak}🔥`,c:"var(--red)"},{l:"Cards",v:fcDone,c:"var(--blue)"}].map(s=>(
-          <div key={s.l} style={{flex:1,background:"var(--card)",border:"1px solid var(--border)",borderRadius:11,padding:"10px 5px",textAlign:"center"}}>
-            <div style={{color:s.c,fontWeight:700,fontSize:16}}>{s.v}</div>
-            <div style={{color:"var(--muted)",fontSize:10,marginTop:2}}>{s.l}</div>
+      <div style={{marginBottom:8}}>
+        <div style={{background:"var(--card2)",borderRadius:8,height:6,overflow:"hidden"}}>
+          <div style={{width:`${(cardNum/total)*100}%`,height:"100%",background:`linear-gradient(90deg,${lvC[card.lv]},${lvC[card.lv]}88)`,borderRadius:8,transition:"width .4s ease"}}/>
+        </div>
+      </div>
+      <div className="fc-wrap" style={{height:280,position:"relative",marginBottom:12}}>
+        <div className={`fc-inner${flipped?" flipped":""}`} style={{height:"100%"}}>
+          {/* FRONT — picture side */}
+          <div className="fc-face" style={{background:bg,border:`2px solid ${lvC[card.lv]}44`,gap:12}}>
+            <div style={{fontSize:72,filter:"drop-shadow(0 4px 8px rgba(0,0,0,.3))",lineHeight:1}}>{emoji}</div>
+            <div style={{fontFamily:"'Noto Serif JP',serif",fontSize:32,fontWeight:700,color:"#fff",textShadow:"0 2px 8px rgba(0,0,0,.4)"}}>{card.jp}</div>
+            <div style={{color:"rgba(255,255,255,.65)",fontSize:14,letterSpacing:".05em"}}>{card.r}</div>
+            <div style={{color:"rgba(255,255,255,.4)",fontSize:11,marginTop:4}}>Tap to reveal meaning</div>
+          </div>
+          {/* BACK — meaning side */}
+          <div className="fc-face fc-back" style={{background:"var(--card)",border:`2px solid ${lvC[card.lv]}55`,gap:10}}>
+            <div style={{display:"flex",alignItems:"center",gap:8}}>
+              <span style={{fontFamily:"'Noto Serif JP',serif",fontSize:22}}>{card.jp}</span>
+              <SpeakBtn text={card.jp} sz={18}/>
+            </div>
+            <div style={{fontSize:26,fontWeight:800,color:lvC[card.lv],textAlign:"center",lineHeight:1.2}}>{card.en}</div>
+            <div style={{background:"var(--card2)",borderRadius:12,padding:"10px 14px",fontSize:12,color:"var(--text2)",textAlign:"center",lineHeight:1.6,width:"95%"}}>
+              <span style={{fontFamily:"'Noto Serif JP',serif"}}>{card.ex.split('.')[0]}。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      {!flipped?(
+        <button onClick={onFlip} className="btn btn-primary" style={{width:"100%",padding:"13px",fontSize:15,borderRadius:14}}>
+          Reveal ✦
+        </button>
+      ):(
+        showRating&&(
+          <div className="pop">
+            <p style={{color:"var(--text2)",fontSize:12,textAlign:"center",marginBottom:9,fontWeight:700}}>How well did you know it?</p>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:7}}>
+              {[{l:"Again",c:"#ff4b4b",p:0},{l:"Hard",c:"#ff9600",p:3},{l:"Good",c:"#1cb0f6",p:7},{l:"Easy",c:"#58cc02",p:10}].map(r=>(
+                <button key={r.l} onClick={()=>onRate(r.l.toLowerCase(),r.p)}
+                  style={{background:r.c+"22",border:`2px solid ${r.c}55`,borderRadius:10,padding:"9px 4px",color:r.c,cursor:"pointer",fontWeight:800,fontSize:11,fontFamily:"'Nunito',sans-serif"}}>
+                  <div>{r.l}</div>
+                  <div style={{fontSize:9,opacity:.7,marginTop:2}}>{r.p>0?`+${r.p}XP`:"↩"}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      )}
+      <div style={{display:"flex",gap:8,marginTop:8}}>
+        <button onClick={onPrev} className="btn btn-secondary" style={{flex:1,padding:"10px"}}>← Prev</button>
+        <button onClick={onNext} className="btn btn-secondary" style={{flex:1,padding:"10px"}}>Skip →</button>
+      </div>
+    </div>
+  );
+}
+
+// ── Match Pairs Game (Duolingo-style) ──
+function MatchGame({pool, onComplete, addXP}){
+  const [pairs,setPairs]=useState(()=>{
+    const items=pool.sort(()=>.5-Math.random()).slice(0,5);
+    return items.map(v=>({jp:v.jp,en:v.en,emoji:getEmoji(v.jp,v.lv)}));
+  });
+  const [leftSel,setLeftSel]=useState(null);
+  const [rightSel,setRightSel]=useState(null);
+  const [matched,setMatched]=useState(new Set());
+  const [wrongs,setWrongs]=useState(new Set());
+  const [score,setScore]=useState(0);
+  const shuffle=arr=>[...arr].sort(()=>.5-Math.random());
+  const [leftOrder]=useState(()=>shuffle(pairs.map((_,i)=>i)));
+  const [rightOrder]=useState(()=>shuffle(pairs.map((_,i)=>i)));
+
+  useEffect(()=>{
+    if(leftSel===null||rightSel===null)return;
+    if(leftSel===rightSel){
+      setMatched(m=>new Set([...m,leftSel]));
+      setScore(s=>s+1);addXP(10);
+      setLeftSel(null);setRightSel(null);
+    } else {
+      setWrongs(new Set([leftSel,rightSel]));
+      setTimeout(()=>{setWrongs(new Set());setLeftSel(null);setRightSel(null);},700);
+    }
+  },[leftSel,rightSel]);
+
+  useEffect(()=>{if(matched.size===pairs.length)setTimeout(()=>onComplete(score+1,pairs.length),500);},[matched]);
+
+  const leftCls=(i)=>{
+    if(matched.has(i))return"match-tile matched";
+    if(wrongs.has(i))return"match-tile wrong-flash";
+    if(leftSel===i)return"match-tile selected";
+    return"match-tile";
+  };
+  const rightCls=(i)=>{
+    if(matched.has(i))return"match-tile matched";
+    if(wrongs.has(i))return"match-tile wrong-flash";
+    if(rightSel===i)return"match-tile selected";
+    return"match-tile";
+  };
+
+  return(
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+        <span style={{color:"var(--text2)",fontSize:13,fontWeight:700}}>Tap matching pairs</span>
+        <span style={{color:"var(--green)",fontWeight:800,fontSize:13}}>{matched.size}/{pairs.length} ✓</span>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+        <div style={{display:"flex",flexDirection:"column",gap:8}}>
+          {leftOrder.map(i=>(
+            <div key={i} className={leftCls(i)} style={{background:matched.has(i)?"#d4f5b0":undefined}}
+              onClick={()=>{if(!matched.has(i)){setLeftSel(i);}}}>
+              <div style={{fontFamily:"'Noto Serif JP',serif",fontSize:18,marginBottom:3}}>{pairs[i].jp}</div>
+              <div style={{fontSize:11,opacity:.7}}>{pairs[i].emoji}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:8}}>
+          {rightOrder.map(i=>(
+            <div key={i} className={rightCls(i)}
+              onClick={()=>{if(!matched.has(i)){setRightSel(i);}}}>
+              <div style={{fontSize:13}}>{pairs[i].en}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── HOME SCREEN ──
+function HomeScreen({xp,streak,fcDone,setScreen,setInitLv}){
+  const wordOfDay=VOCAB[Math.floor((Date.now()/864e5)%VOCAB.length)];
+  const wEmoji=getEmoji(wordOfDay.jp,wordOfDay.lv);
+  const dailyGoal=50;const progress=Math.min(xp%dailyGoal,dailyGoal);
+  return(
+    <div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+      <div style={{textAlign:"center",padding:"20px 0 16px"}}>
+        <h1 style={{fontFamily:"'Noto Serif JP',serif",fontSize:26,color:"var(--green)",marginBottom:3}}>日本語先生</h1>
+        <p style={{color:"var(--text3)",fontSize:12}}>Your Japanese learning companion</p>
+      </div>
+      {/* Stats row */}
+      <div style={{display:"flex",gap:8,marginBottom:16}}>
+        {[{l:"XP",v:xp,c:"var(--gold)",e:"⚡"},{l:"Streak",v:`${streak}d`,c:"var(--orange)",e:"🔥"},{l:"Cards",v:fcDone,c:"var(--blue)",e:"🃏"}].map(s=>(
+          <div key={s.l} style={{flex:1,background:"var(--card)",border:"1.5px solid var(--border)",borderRadius:14,padding:"10px 6px",textAlign:"center"}}>
+            <div style={{fontSize:16}}>{s.e}</div>
+            <div style={{color:s.c,fontWeight:800,fontSize:17}}>{s.v}</div>
+            <div style={{color:"var(--text3)",fontSize:9,marginTop:1,fontWeight:700}}>{s.l}</div>
           </div>
         ))}
       </div>
-      <div style={{fontSize:10,color:"var(--muted)",letterSpacing:1.5,textTransform:"uppercase",marginBottom:7,fontWeight:600}}>JLPT LEVELS</div>
-      <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:16}}>
+      {/* Daily goal */}
+      <div style={{background:"var(--card)",border:"1.5px solid var(--border)",borderRadius:14,padding:"12px 14px",marginBottom:14}}>
+        <div style={{display:"flex",justifyContent:"space-between",marginBottom:7}}>
+          <span style={{fontWeight:700,fontSize:13}}>Daily goal ⚡</span>
+          <span style={{color:"var(--gold)",fontWeight:800,fontSize:13}}>{progress}/{dailyGoal} XP</span>
+        </div>
+        <div className="pbar-wrap"><div className="pbar-fill" style={{width:`${(progress/dailyGoal)*100}%`,background:progress>=dailyGoal?"var(--gold)":"var(--green)"}}/></div>
+      </div>
+      {/* Word of the day */}
+      <div style={{background:`${lvGrad[wordOfDay.lv]||lvGrad.n5}`,borderRadius:16,padding:"16px 16px",marginBottom:14,position:"relative",overflow:"hidden"}} onClick={()=>speak(wordOfDay.jp)}>
+        <div style={{position:"absolute",right:14,top:"50%",transform:"translateY(-50%)",fontSize:48,opacity:.25}}>{wEmoji}</div>
+        <div style={{fontSize:10,color:"rgba(255,255,255,.6)",fontWeight:700,letterSpacing:".08em",marginBottom:6}}>WORD OF THE DAY 🌟</div>
+        <div style={{fontFamily:"'Noto Serif JP',serif",fontSize:24,fontWeight:700,color:"#fff",marginBottom:3}}>{wordOfDay.jp}</div>
+        <div style={{color:"rgba(255,255,255,.7)",fontSize:12,marginBottom:2}}>{wordOfDay.r}</div>
+        <div style={{color:"rgba(255,255,255,.9)",fontSize:15,fontWeight:700}}>{wordOfDay.en}</div>
+        <div style={{color:"rgba(255,255,255,.45)",fontSize:10,marginTop:4}}>Tap to hear pronunciation 🔊</div>
+      </div>
+      {/* JLPT levels */}
+      <div style={{fontSize:10,color:"var(--text3)",letterSpacing:".08em",textTransform:"uppercase",marginBottom:8,fontWeight:700}}>Study by JLPT level</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:14}}>
         {LEVELS.map(lv=>(
-          <div key={lv} onClick={()=>setScreen("flashcard")}
-            style={{...cs.card,display:"flex",alignItems:"center",gap:11,cursor:"pointer",border:`1px solid ${lvC[lv]}33`}}>
-            <div style={{width:36,height:36,borderRadius:8,background:lvC[lv]+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:17,flexShrink:0}}>
+          <div key={lv} onClick={()=>{setInitLv(lv);setScreen("study");}}
+            style={{background:"var(--card)",border:`2px solid ${lvC[lv]}33`,borderRadius:14,padding:"12px 12px",cursor:"pointer",display:"flex",alignItems:"center",gap:10}}>
+            <div style={{width:36,height:36,borderRadius:10,background:lvGrad[lv],display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}>
               {lv==="beginner"?"🌱":lv==="n5"?"⭐":lv==="n4"?"🌟":lv==="n3"?"💫":lv==="n2"?"🔥":"🏆"}
             </div>
-            <div style={{flex:1}}>
-              <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:2}}>
-                <span style={{fontWeight:700,fontSize:13}}>{lvL[lv]}</span><Tag lv={lv}/>
-              </div>
-              <div style={{color:"var(--muted)",fontSize:10}}>{descs[lv]}</div>
+            <div>
+              <div style={{fontWeight:800,fontSize:13,color:lvC[lv]}}>{lvL[lv]}</div>
+              <div style={{color:"var(--text3)",fontSize:9,marginTop:1}}>{jlptVocab(lv).length} words</div>
             </div>
-            <span style={{color:"var(--muted)",fontSize:16}}>›</span>
           </div>
         ))}
       </div>
-      <div style={{fontSize:10,color:"var(--muted)",letterSpacing:1.5,textTransform:"uppercase",marginBottom:7,fontWeight:600}}>STUDY TOOLS</div>
+      {/* Tools grid */}
+      <div style={{fontSize:10,color:"var(--text3)",letterSpacing:".08em",textTransform:"uppercase",marginBottom:8,fontWeight:700}}>Tools</div>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
-        {[{id:"textbook",icon:"📗",l:"JFE Textbook",s:"Japanese for Everyone workbook",c:"#3db87a"},
-          {id:"quiz",icon:"⚔️",l:"Battle Mode",s:"Gamified quiz + combo",c:"#e52222"},
-          {id:"sentences",icon:"🏗",l:"Sentence Builder",s:"Tap tiles to construct",c:"#e6b45a"},
-          {id:"tutor",icon:"🤖",l:"AI Tutor",s:"Powered by Claude AI",c:"#9b7fe8"}].map(t=>(
-          <div key={t.id} onClick={()=>setScreen(t.id)} style={{...cs.card,cursor:"pointer"}}>
-            <div style={{fontSize:22,marginBottom:4}}>{t.icon}</div>
-            <div style={{fontWeight:700,fontSize:12,color:t.c,marginBottom:2}}>{t.l}</div>
-            <div style={{color:"var(--muted)",fontSize:10}}>{t.s}</div>
+        {[{id:"textbook",e:"📗",l:"JFE Textbook",s:"27 lessons",c:"var(--green)"},
+          {id:"match",e:"🔗",l:"Match Game",s:"Pair JP ↔ EN",c:"var(--purple)"},
+          {id:"sentences",e:"🏗",l:"Sentence Builder",s:"Build sentences",c:"var(--gold)"},
+          {id:"tutor",e:"🤖",l:"AI Tutor",s:"Claude AI",c:"var(--blue)"}].map(t=>(
+          <div key={t.id} onClick={()=>setScreen(t.id)} style={{background:"var(--card)",border:"1.5px solid var(--border)",borderRadius:14,padding:"14px 12px",cursor:"pointer"}}>
+            <div style={{fontSize:24,marginBottom:5}}>{t.e}</div>
+            <div style={{fontWeight:800,fontSize:12,color:t.c,marginBottom:2}}>{t.l}</div>
+            <div style={{color:"var(--text3)",fontSize:10}}>{t.s}</div>
           </div>
         ))}
       </div>
@@ -577,149 +877,247 @@ function HomeScreen({xp,streak,fcDone,setScreen}){
   );
 }
 
+// ── KANA SCREEN ──
 function KanaScreen(){
   const [tab,setTab]=useState("hira");
   const [view,setView]=useState("chart");
   const [focus,setFocus]=useState(null);
-  const [q,setQ]=useState(null);
-  const [ans,setAns]=useState(null);
-  const [score,setScore]=useState({r:0,w:0});
+  const [q,setQ]=useState(null);const [ans,setAns]=useState(null);const [score,setScore]=useState({r:0,w:0});
   const pool=tab==="hira"?HIRA:KATA;
-  const newQ=useCallback(()=>{
-    const c=pool[Math.floor(Math.random()*pool.length)];
-    const w=pool.filter(k=>k.r!==c.r).sort(()=>.5-Math.random()).slice(0,3);
-    setQ({char:c.c,answer:c.r,hint:c.m,opts:[...w.map(x=>x.r),c.r].sort(()=>.5-Math.random())});
-    setAns(null);
-  },[pool]);
+  const newQ=useCallback(()=>{const c=pool[Math.floor(Math.random()*pool.length)];const w=pool.filter(k=>k.r!==c.r).sort(()=>.5-Math.random()).slice(0,3);setQ({char:c.c,answer:c.r,hint:c.m,opts:[...w.map(x=>x.r),c.r].sort(()=>.5-Math.random())});setAns(null);},[pool]);
   useEffect(()=>{if(view==="quiz")newQ();},[view,tab]);
   const handleAns=(opt)=>{if(ans)return;setAns(opt);speak(q.char);if(opt===q.answer)setScore(p=>({...p,r:p.r+1}));else setScore(p=>({...p,w:p.w+1}));};
-  return(
-    <div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-      <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:12}}>{tab==="hira"?"Hiragana ひらがな":"Katakana カタカナ"}</h2>
-      <div style={{display:"flex",gap:7,marginBottom:12,flexWrap:"wrap"}}>
-        {["hira","kata"].map(t=>(<Btn key={t} onClick={()=>{setTab(t);setView("chart");setFocus(null);}} bg={tab===t?"var(--red)":"var(--card)"} color={tab===t?"#fff":"var(--soft)"}>{t==="hira"?"ひ Hiragana":"ア Katakana"}</Btn>))}
-        <Btn onClick={()=>{setView(v=>v==="chart"?"quiz":"chart");setFocus(null);}} bg={view==="quiz"?"var(--gold)":"var(--card)"} color={view==="quiz"?"#000":"var(--soft)"} style={{marginLeft:"auto"}}>{view==="chart"?"⚔️ Quiz":"📋 Chart"}</Btn>
-      </div>
-      {view==="chart"&&(focus?(<div className="pop" style={{...cs.card,textAlign:"center",padding:"26px 18px",marginBottom:12}}>
-        <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:7,marginBottom:5}}><div style={{fontSize:84,fontFamily:"serif",lineHeight:1}}>{focus.c}</div><SpeakBtn text={focus.c} sz={23}/></div>
-        <div style={{fontSize:24,color:"var(--red)",fontWeight:700,marginBottom:11}}>{focus.r}</div>
-        <div style={{background:"var(--surface)",borderRadius:9,padding:"9px 13px",fontSize:12,color:"var(--soft)"}}>💡 {focus.m}</div>
-        <Btn onClick={()=>setFocus(null)} style={{marginTop:11}}>← Back</Btn>
-      </div>):(
-        <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:5}}>
-          {pool.map(k=>(<div key={k.c} onClick={()=>{setFocus(k);speak(k.c);}} style={{...cs.card,textAlign:"center",cursor:"pointer",padding:"8px 3px"}}>
-            <div style={{fontSize:21,fontFamily:"serif"}}>{k.c}</div><div style={{fontSize:9,color:"var(--muted)",marginTop:2}}>{k.r}</div>
-          </div>))}
-        </div>
-      ))}
-      {view==="quiz"&&q&&(<div className="pop" style={{...cs.card,textAlign:"center",padding:"20px 16px"}}>
-        <div style={{display:"flex",justifyContent:"center",gap:16,marginBottom:14}}><span style={{color:"var(--green)",fontWeight:700}}>✓ {score.r}</span><span style={{color:"var(--red)",fontWeight:700}}>✗ {score.w}</span></div>
-        <div style={{fontSize:82,fontFamily:"serif",lineHeight:1,marginBottom:5}}>{q.char}</div>
-        <p style={{color:"var(--muted)",fontSize:12,marginBottom:16}}>What is the reading?</p>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}}>
-          {q.opts.map(opt=>{const ok=ans&&opt===q.answer,bad=ans===opt&&opt!==q.answer;return(<button key={opt} onClick={()=>handleAns(opt)} style={{background:ok?"var(--green)":bad?"var(--red)":"var(--card)",border:`1px solid ${ok?"var(--green)":bad?"var(--red)":"var(--border)"}`,borderRadius:10,padding:"14px 6px",color:(ok||bad)?"#fff":"var(--text)",cursor:"pointer",fontSize:18,fontFamily:"serif",transition:"all .2s"}}>{opt}</button>);})}
-        </div>
-        {ans&&(<div className="pop"><div style={{color:ans===q.answer?"var(--green)":"var(--red)",fontWeight:700,marginBottom:5,fontSize:13}}>{ans===q.answer?"🎉 Correct!":"❌ It was: "+q.answer}</div><div style={{color:"var(--soft)",fontSize:11,marginBottom:11}}>💡 {q.hint}</div><Btn onClick={newQ} bg="var(--red)" color="#fff" style={{padding:"8px 20px"}}>Next →</Btn></div>)}
-      </div>)}
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{display:"flex",gap:7,marginBottom:12,flexWrap:"wrap"}}>
+      {["hira","kata"].map(t=>(<button key={t} onClick={()=>{setTab(t);setView("chart");setFocus(null);}} className="btn" style={{background:tab===t?"var(--green)":"var(--card)",color:tab===t?"#fff":"var(--text2)",border:`2px solid ${tab===t?"var(--green)":"var(--border)"}`,padding:"8px 14px",fontSize:13}}>
+        {t==="hira"?"ひ Hiragana":"ア Katakana"}
+      </button>))}
+      <button onClick={()=>{setView(v=>v==="chart"?"quiz":"chart");setFocus(null);}} className="btn" style={{marginLeft:"auto",background:view==="quiz"?"var(--gold)":"var(--card)",color:view==="quiz"?"#000":"var(--text2)",border:`2px solid ${view==="quiz"?"var(--gold)":"var(--border)"}`,padding:"8px 14px",fontSize:13}}>
+        {view==="chart"?"⚔️ Quiz":"📋 Chart"}
+      </button>
     </div>
-  );
+    {view==="chart"&&(focus?(<div className="pop card-white" style={{padding:"28px 20px",textAlign:"center",marginBottom:12,position:"relative"}}>
+      <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:8,marginBottom:8}}><span style={{fontSize:88,fontFamily:"'Noto Serif JP',serif",lineHeight:1}}>{focus.c}</span><SpeakBtn text={focus.c} sz={22}/></div>
+      <div style={{fontSize:28,color:"var(--green)",fontWeight:800,marginBottom:12}}>{focus.r}</div>
+      <div style={{background:"#f4f4f9",borderRadius:10,padding:"10px 14px",fontSize:13,color:"#555"}}>{focus.m}</div>
+      <button onClick={()=>setFocus(null)} className="btn btn-secondary" style={{marginTop:14,width:"100%"}}>← Back to chart</button>
+    </div>):(
+      <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:6}}>
+        {pool.map(k=>(<div key={k.c} onClick={()=>{setFocus(k);speak(k.c);}} style={{background:"var(--card)",border:"1.5px solid var(--border)",borderRadius:10,padding:"9px 3px",textAlign:"center",cursor:"pointer"}}>
+          <div style={{fontSize:22,fontFamily:"'Noto Serif JP',serif"}}>{k.c}</div><div style={{fontSize:9,color:"var(--text3)",marginTop:2,fontWeight:700}}>{k.r}</div>
+        </div>))}
+      </div>
+    ))}
+    {view==="quiz"&&q&&(<div className="pop card" style={{textAlign:"center",padding:"22px 16px"}}>
+      <div style={{display:"flex",justifyContent:"center",gap:20,marginBottom:16}}><span style={{color:"var(--green)",fontWeight:800}}>✓ {score.r}</span><span style={{color:"var(--red)",fontWeight:800}}>✗ {score.w}</span></div>
+      <div style={{fontSize:80,fontFamily:"'Noto Serif JP',serif",lineHeight:1,marginBottom:8}}>{q.char}</div>
+      <p style={{color:"var(--text2)",fontSize:13,marginBottom:16}}>What is the reading?</p>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginBottom:12}}>
+        {q.opts.map(opt=>{const ok=ans&&opt===q.answer,bad=ans===opt&&opt!==q.answer;return(<button key={opt} onClick={()=>handleAns(opt)} className="ex-option" style={{background:ok?"#d4f5b0":bad?"#ffd5d5":undefined,borderColor:ok?"var(--green)":bad?"var(--red)":undefined,color:ok?"#2a7000":bad?"#8b0000":undefined,fontSize:17,fontFamily:"'Noto Serif JP',serif"}}>{opt}</button>);})}
+      </div>
+      {ans&&(<div className="pop"><div style={{color:ans===q.answer?"var(--green)":"var(--red)",fontWeight:800,marginBottom:7,fontSize:14}}>{ans===q.answer?"🎉 Correct!":"❌ It was: "+q.answer}</div><div style={{color:"var(--text2)",fontSize:11,marginBottom:12}}>💡 {q.hint}</div><button onClick={newQ} className="btn btn-primary" style={{padding:"9px 22px"}}>Next →</button></div>)}
+    </div>)}
+  </div>);
 }
 
+// ── KANJI SCREEN ──
 function KanjiScreen(){
   const [lv,setLv]=useState("n5");const [idx,setIdx]=useState(0);const [flipped,setFlipped]=useState(false);
   const pool=KANJI.filter(k=>k.lv===lv);const card=pool.length>0?pool[idx%pool.length]:null;
   const go=(d)=>{setIdx(p=>(p+d+pool.length)%pool.length);setFlipped(false);};
-  return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:12}}>Kanji 漢字</h2>
-    <div style={{display:"flex",gap:5,marginBottom:12,flexWrap:"wrap"}}>{["n5","n4","n3","n2","n1"].map(l=>(<Btn key={l} onClick={()=>{setLv(l);setIdx(0);setFlipped(false);}} bg={lv===l?lvC[l]:"var(--card)"} color={lv===l?"#fff":lvC[l]} style={{border:`1px solid ${lvC[l]}44`,padding:"6px 11px"}}>{l.toUpperCase()}</Btn>))}</div>
-    {card&&(<><div style={{color:"var(--muted)",fontSize:11,marginBottom:10}}>Card {(idx%pool.length)+1}/{pool.length} · {lv.toUpperCase()}</div>
-      <div className="fc-wrap" onClick={()=>{setFlipped(p=>!p);if(!flipped)speak(card.c);}} style={{cursor:"pointer",marginBottom:12,height:240,position:"relative"}}>
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{display:"flex",gap:5,marginBottom:13,flexWrap:"wrap"}}>
+      {["n5","n4","n3","n2","n1"].map(l=>(<button key={l} onClick={()=>{setLv(l);setIdx(0);setFlipped(false);}} className="btn" style={{background:lv===l?lvC[l]:"var(--card)",color:lv===l?"#fff":lvC[l],border:`2px solid ${lvC[l]}44`,padding:"7px 12px",fontWeight:800}}>{l.toUpperCase()}</button>))}
+    </div>
+    {card&&(<>
+      <div style={{color:"var(--text3)",fontSize:11,marginBottom:10,textAlign:"center",fontWeight:700}}>Card {(idx%pool.length)+1} / {pool.length} · {lv.toUpperCase()}</div>
+      <div className="fc-wrap" onClick={()=>{setFlipped(p=>!p);if(!flipped)speak(card.c);}} style={{cursor:"pointer",marginBottom:12,height:260,position:"relative"}}>
         <div className={`fc-inner${flipped?" flipped":""}`} style={{height:"100%"}}>
-          <div className="fc-face" style={{background:"var(--card)",border:"1px solid var(--border)"}}><div style={{fontSize:90,fontFamily:"serif",lineHeight:1}}>{card.c}</div><Tag lv={card.lv}/><p style={{color:"var(--border)",fontSize:10,marginTop:4}}>Tap to reveal · 🔊 auto-plays</p></div>
-          <div className="fc-face fc-back" style={{background:"var(--surface)",border:`1px solid ${lvC[card.lv]}44`}}>
-            <div style={{display:"flex",alignItems:"center",gap:7}}><span style={{fontSize:50,fontFamily:"serif"}}>{card.c}</span><SpeakBtn text={card.c} sz={20}/></div>
-            <div style={{fontSize:18,fontWeight:700,color:lvC[card.lv]}}>{card.m}</div>
-            <div style={{display:"flex",gap:12,fontSize:11}}><span style={{color:"var(--soft)"}}>音:<strong>{card.on||"—"}</strong></span><span style={{color:"var(--soft)"}}>訓:<strong>{card.kun||"—"}</strong></span></div>
-            <div style={{background:"var(--card)",borderRadius:8,padding:"6px 11px",fontSize:11,color:"var(--soft)",width:"90%",textAlign:"center"}}>💡 {card.h}</div>
-            <div style={{fontSize:10,color:"var(--muted)",textAlign:"center"}}>{card.ex}</div>
+          <div className="fc-face" style={{background:lvGrad[card.lv],border:`2px solid ${lvC[card.lv]}44`}}>
+            <div style={{fontSize:96,fontFamily:"'Noto Serif JP',serif",lineHeight:1,color:"#fff",textShadow:"0 4px 12px rgba(0,0,0,.4)"}}>{card.c}</div>
+            <Tag lv={card.lv}/>
+            <div style={{color:"rgba(255,255,255,.4)",fontSize:11,marginTop:4}}>Tap to reveal · 🔊 auto-plays</div>
+          </div>
+          <div className="fc-face fc-back" style={{background:"var(--card)",border:`2px solid ${lvC[card.lv]}55`,gap:8}}>
+            <div style={{display:"flex",alignItems:"center",gap:7}}><span style={{fontSize:52,fontFamily:"'Noto Serif JP',serif"}}>{card.c}</span><SpeakBtn text={card.c} sz={20}/></div>
+            <div style={{fontSize:19,fontWeight:800,color:lvC[card.lv]}}>{card.m}</div>
+            <div style={{display:"flex",gap:14,fontSize:12}}><span style={{color:"var(--text2)"}}>音: <strong style={{color:"var(--text)"}}>{card.on||"—"}</strong></span><span style={{color:"var(--text2)"}}>訓: <strong style={{color:"var(--text)"}}>{card.kun||"—"}</strong></span></div>
+            <div style={{background:"var(--card2)",borderRadius:10,padding:"7px 12px",fontSize:11,color:"var(--text2)",width:"92%",textAlign:"center"}}>💡 {card.h}</div>
+            <div style={{fontSize:11,color:"var(--text3)",textAlign:"center"}}>{card.ex}</div>
           </div>
         </div>
       </div>
-      <div style={{display:"flex",gap:7}}><Btn onClick={()=>go(-1)} style={{flex:1}}>← Prev</Btn><Btn onClick={()=>go(1)} bg="var(--red)" color="#fff" style={{flex:1}}>Next →</Btn></div>
+      <div style={{display:"flex",gap:8}}><button onClick={()=>go(-1)} className="btn btn-secondary" style={{flex:1}}>← Prev</button><button onClick={()=>go(1)} className="btn btn-primary" style={{flex:1}}>Next →</button></div>
     </>)}
   </div>);
 }
 
-function FlashcardScreen({addXP,fcDone,setFcDone}){
-  const [section,setSec]=useState("vocab");const [lv,setLv]=useState("n5");const [idx,setIdx]=useState(0);const [flipped,setFlipped]=useState(false);const [anim,setAnim]=useState("");
-  const items=section==="vocab"?VOCAB.filter(v=>v.lv===lv&&!v.s):KANJI.filter(k=>k.lv===lv);
+// ── STUDY SCREEN (Duolingo-style with pictures + match) ──
+function StudyScreen({addXP,fcDone,setFcDone,initLv}){
+  const [mode,setMode]=useState("cards");
+  const [lv,setLv]=useState(initLv||"n5");
+  const [idx,setIdx]=useState(0);const [flipped,setFlipped]=useState(false);const [showRating,setShowRating]=useState(false);
+  const [celebrate,setCelebrate]=useState(null);
+  const [matchScore,setMatchScore]=useState(null);
+  const [xpAnim,setXpAnim]=useState(null);
+  const items=jlptVocab(lv);
   const card=items.length>0?items[idx%items.length]:null;
-  const next=(rating)=>{const pts=rating==="easy"?10:rating==="good"?7:rating==="hard"?3:0;if(pts>0){addXP(pts);setFcDone(p=>p+1);}setAnim("slidein");setFlipped(false);setTimeout(()=>{setIdx(p=>(p+1)%Math.max(items.length,1));setAnim("");},260);};
-  return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:12}}>Flashcards 🃏</h2>
-    <div style={{display:"flex",gap:7,marginBottom:8,flexWrap:"wrap"}}>{["vocab","kanji"].map(s=>(<Btn key={s} onClick={()=>{setSec(s);setIdx(0);setFlipped(false);}} bg={section===s?"var(--blue)":"var(--card)"} color={section===s?"#fff":"var(--soft)"}>{s==="vocab"?"📖 Vocabulary":"漢 Kanji"}</Btn>))}</div>
-    <div style={{display:"flex",gap:5,marginBottom:12,flexWrap:"wrap"}}>{LEVELS.map(l=>(<Btn key={l} onClick={()=>{setLv(l);setIdx(0);setFlipped(false);}} bg={lv===l?lvC[l]:"var(--card)"} color={lv===l?"#fff":lvC[l]} style={{border:`1px solid ${lvC[l]}44`,padding:"4px 9px",fontSize:10}}>{l.toUpperCase()}</Btn>))}</div>
-    <div style={{display:"flex",justifyContent:"space-between",marginBottom:10}}><span style={{color:"var(--muted)",fontSize:11}}>{items.length>0?(idx%items.length)+1:0}/{items.length}</span><span style={{color:"var(--green)",fontSize:11}}>✓ {fcDone} done</span></div>
-    {card?(<>
-      <div className={`fc-wrap${anim?" "+anim:""}`} onClick={()=>{setFlipped(p=>!p);if(!flipped)speak(section==="vocab"?card.jp:card.c);}} style={{cursor:"pointer",marginBottom:12,height:section==="vocab"?200:235,position:"relative"}}>
-        <div className={`fc-inner${flipped?" flipped":""}`} style={{height:"100%"}}>
-          <div className="fc-face" style={{background:"var(--card)",border:"1px solid var(--border)"}}>
-            <div style={{display:"flex",alignItems:"center",gap:5}}><span style={{fontSize:section==="vocab"?40:76,fontFamily:"serif"}}>{section==="vocab"?card.jp:card.c}</span><SpeakBtn text={section==="vocab"?card.jp:card.c} sz={18}/></div>
-            {section==="vocab"&&<div style={{color:"var(--muted)",fontSize:14}}>{card.r}</div>}
-            {section==="kanji"&&<div style={{color:"var(--muted)",fontSize:12}}>{card.on} / {card.kun}</div>}
-            <p style={{color:"var(--border)",fontSize:10,marginTop:7}}>Tap to flip · 🔊 audio on flip</p>
-          </div>
-          <div className="fc-face fc-back" style={{background:"var(--surface)",border:`1px solid ${lvC[lv]}44`}}>
-            {section==="vocab"?(<><div style={{display:"flex",alignItems:"center",gap:5}}><span style={{fontSize:24,fontFamily:"serif"}}>{card.jp}</span><SpeakBtn text={card.jp}/></div><div style={{fontSize:20,fontWeight:700,color:lvC[lv]}}>{card.en}</div><div style={{background:"var(--card)",borderRadius:8,padding:"8px 12px",fontSize:11,color:"var(--soft)",width:"90%",textAlign:"center"}}>{card.ex}</div></>):(<><div style={{display:"flex",alignItems:"center",gap:5}}><span style={{fontSize:48,fontFamily:"serif"}}>{card.c}</span><SpeakBtn text={card.c}/></div><div style={{fontSize:18,fontWeight:700,color:lvC[lv]}}>{card.m}</div><div style={{background:"var(--card)",borderRadius:8,padding:"7px 12px",fontSize:11,color:"var(--soft)",width:"90%",textAlign:"center"}}>💡 {card.h}</div><div style={{fontSize:10,color:"var(--muted)",textAlign:"center"}}>{card.ex}</div></>)}
-          </div>
-        </div>
-      </div>
-      {flipped&&(<div className="pop"><p style={{color:"var(--muted)",fontSize:11,textAlign:"center",marginBottom:8}}>How well did you know this?</p>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:6}}>{[{l:"Again",c:"#e52222",p:0},{l:"Hard",c:"#e89c3a",p:3},{l:"Good",c:"#5b9cf6",p:7},{l:"Easy",c:"#3db87a",p:10}].map(r=>(<button key={r.l} onClick={()=>next(r.l.toLowerCase())} style={{background:r.c+"22",border:`1px solid ${r.c}55`,borderRadius:8,padding:"8px 2px",color:r.c,cursor:"pointer",fontWeight:700,fontSize:11,fontFamily:"'DM Sans',sans-serif"}}><div>{r.l}</div><div style={{fontSize:9,fontWeight:400,opacity:.7,marginTop:1}}>{r.p>0?`+${r.p}XP`:"retry"}</div></button>))}</div>
-      </div>)}
-    </>):(<div style={{...cs.card,textAlign:"center",padding:32}}><div style={{fontSize:34,marginBottom:7}}>✨</div><p style={{color:"var(--muted)"}}>No cards for this level yet.</p></div>)}
+
+  const floatXP=(n)=>{addXP(n);setXpAnim(`+${n} XP`);setTimeout(()=>setXpAnim(null),1300);};
+
+  const handleFlip=()=>{setFlipped(true);speak(card.jp);setTimeout(()=>setShowRating(true),600);};
+  const handleRate=(rating,pts)=>{
+    if(pts>0){floatXP(pts);setFcDone(p=>p+1);}
+    setFlipped(false);setShowRating(false);
+    setIdx(p=>(p+1)%Math.max(items.length,1));
+  };
+  const goPrev=()=>{setFlipped(false);setShowRating(false);setIdx(p=>(p-1+Math.max(items.length,1))%Math.max(items.length,1));};
+  const goNext=()=>{setFlipped(false);setShowRating(false);setIdx(p=>(p+1)%Math.max(items.length,1));};
+
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    {xpAnim&&<div className="xpfloat" style={{top:70,right:16}}>{xpAnim}</div>}
+    {celebrate&&<CelebrationScreen score={celebrate.s} total={celebrate.t} xpEarned={celebrate.xp} onContinue={()=>{setCelebrate(null);setMatchScore(null);}} label="Round Complete!"/>}
+
+    {/* Mode tabs */}
+    <div style={{display:"flex",gap:7,marginBottom:13}}>
+      {[{id:"cards",label:"🃏 Cards"},{id:"match",label:"🔗 Match"}].map(m=>(
+        <button key={m.id} onClick={()=>setMode(m.id)} className="btn" style={{flex:1,background:mode===m.id?"var(--green)":"var(--card)",color:mode===m.id?"#fff":"var(--text2)",border:`2px solid ${mode===m.id?"var(--green)":"var(--border)"}`,padding:"9px",fontWeight:800}}>
+          {m.label}
+        </button>
+      ))}
+    </div>
+    {/* Level selector */}
+    <div style={{display:"flex",gap:5,marginBottom:13,flexWrap:"wrap"}}>
+      {LEVELS.map(l=>(<button key={l} onClick={()=>{setLv(l);setIdx(0);setFlipped(false);setShowRating(false);}} className="btn" style={{background:lv===l?lvC[l]:"var(--card)",color:lv===l?"#fff":lvC[l],border:`2px solid ${lvC[l]}44`,padding:"5px 10px",fontSize:11,fontWeight:800}}>{l.toUpperCase()}</button>))}
+    </div>
+
+    {mode==="cards"&&(card?(
+      <PictureCard card={card} flipped={flipped} onFlip={handleFlip} onPrev={goPrev} onNext={goNext}
+        showRating={showRating} onRate={handleRate} cardNum={(idx%items.length)+1} total={items.length}/>
+    ):(<div className="card" style={{textAlign:"center",padding:36}}><div style={{fontSize:36,marginBottom:8}}>✨</div><p style={{color:"var(--text2)"}}>No cards for this level yet.</p></div>))}
+
+    {mode==="match"&&items.length>=5&&(
+      <MatchGame pool={items} addXP={addXP} onComplete={(s,t)=>{const xp=s*10;floatXP(xp);setCelebrate({s,t,xp});}}/>
+    )}
+    {mode==="match"&&items.length<5&&(
+      <div className="card" style={{textAlign:"center",padding:36}}><p style={{color:"var(--text2)"}}>Need at least 5 words for Match Game. Try a different level.</p></div>
+    )}
   </div>);
 }
 
+// ── TEXTBOOK SCREEN ──
 function TextbookScreen({addXP}){
-  const [sel,setSel]=useState(null);const [tab,setTab]=useState("vocab");const [gIdx,setGIdx]=useState(-1);const [fcIdx,setFcIdx]=useState(0);const [fcFlip,setFcFlip]=useState(false);const [qMode,setQMode]=useState(false);const [qData,setQData]=useState(null);const [qAns,setQAns]=useState(null);const [score,setScore]=useState(0);
-  const gV=(n)=>VOCAB.filter(v=>v.s===n);const gG=(n)=>GRAMMAR.filter(g=>g.s===n);
-  const genQ=useCallback((n)=>{const pool=gV(n);if(pool.length<2)return;const c=pool[Math.floor(Math.random()*pool.length)];const w=VOCAB.filter(v=>v.en!==c.en).sort(()=>.5-Math.random()).slice(0,3);setQData({q:c.jp,r:c.r,answer:c.en,opts:[...w.map(x=>x.en),c.en].sort(()=>.5-Math.random()),ex:c.ex});setQAns(null);},[]);
-  if(sel&&qMode){const vp=gV(sel.n);return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:14}}><Btn onClick={()=>{setQMode(false);setScore(0);}} style={{padding:"5px 10px",fontSize:11}}>← Back</Btn><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:17,flex:1}}>Lesson {sel.n} Quiz ⚔️</h2><span style={{color:"var(--gold)",fontWeight:700,fontSize:13}}>{score} pts</span></div>
-    {qData?(<div className="pop" style={{...cs.card,textAlign:"center",padding:"22px 16px"}}>
-      <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:7,marginBottom:5}}><span style={{fontSize:40,fontFamily:"serif"}}>{qData.q}</span><SpeakBtn text={qData.q} sz={19}/></div>
-      <div style={{color:"var(--muted)",fontSize:12,marginBottom:14}}>{qData.r}</div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>{qData.opts.map(opt=>{const ok=qAns&&opt===qData.answer,bad=qAns===opt&&opt!==qData.answer;return(<button key={opt} onClick={()=>{if(qAns)return;setQAns(opt);speak(qData.q);if(opt===qData.answer){setScore(p=>p+10);addXP(10);}setTimeout(()=>genQ(sel.n),1200);}} style={{background:ok?"var(--green)":bad?"var(--red)":"var(--card)",border:`1px solid ${ok?"var(--green)":bad?"var(--red)":"var(--border)"}`,borderRadius:9,padding:"11px 6px",color:(ok||bad)?"#fff":"var(--text)",cursor:"pointer",fontSize:12,fontFamily:"'DM Sans',sans-serif",fontWeight:500,transition:"all .2s"}}>{opt}</button>);})}</div>
-      {qAns&&(<div className="pop" style={{marginTop:11}}><div style={{color:qAns===qData.answer?"var(--green)":"var(--red)",fontWeight:700,marginBottom:3}}>{qAns===qData.answer?"🎉 Correct! +10 XP":"❌ Answer: "+qData.answer}</div><div style={{color:"var(--soft)",fontSize:11}}>{qData.ex}</div></div>)}
+  const [sel,setSel]=useState(null);const [tab,setTab]=useState("vocab");const [gIdx,setGIdx]=useState(-1);
+  const [fcIdx,setFcIdx]=useState(0);const [fcFlip,setFcFlip]=useState(false);
+  const [qMode,setQMode]=useState(false);const [qData,setQData]=useState(null);const [qAns,setQAns]=useState(null);
+  const [score,setScore]=useState(0);const [celebrate,setCelebrate]=useState(null);
+
+  const genQ=useCallback((n)=>{const pool=gV(n);if(pool.length<2)return;const c=pool[Math.floor(Math.random()*pool.length)];const w=VOCAB.filter(v=>v.en!==c.en).sort(()=>.5-Math.random()).slice(0,3);setQData({q:c.jp,r:c.r,emoji:getEmoji(c.jp,c.lv),answer:c.en,opts:[...w.map(x=>x.en),c.en].sort(()=>.5-Math.random()),ex:c.ex});setQAns(null);},[]);
+
+  if(sel&&qMode){const vp=gV(sel.n);return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    {celebrate&&<CelebrationScreen score={celebrate.s} total={celebrate.t} xpEarned={celebrate.xp} onContinue={()=>{setQMode(false);setCelebrate(null);setScore(0);}} label={`Lesson ${sel.n} Complete!`}/>}
+    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:14}}>
+      <button onClick={()=>{setQMode(false);setScore(0);}} className="btn btn-secondary" style={{padding:"6px 12px",fontSize:11}}>← Back</button>
+      <h2 style={{fontFamily:"'Noto Serif JP',serif",fontSize:17,flex:1}}>Lesson {sel.n} Quiz ⚔️</h2>
+      <span style={{color:"var(--gold)",fontWeight:800,fontSize:14}}>{score} pts</span>
+    </div>
+    {qData?(<div className="pop card" style={{textAlign:"center",padding:"24px 16px"}}>
+      <div style={{fontSize:52,marginBottom:5}}>{qData.emoji}</div>
+      <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:7,marginBottom:3}}><span style={{fontFamily:"'Noto Serif JP',serif",fontSize:30,fontWeight:700}}>{qData.q}</span><SpeakBtn text={qData.q} sz={18}/></div>
+      <div style={{color:"var(--text3)",fontSize:12,marginBottom:16}}>{qData.r}</div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+        {qData.opts.map(opt=>{const ok=qAns&&opt===qData.answer,bad=qAns===opt&&opt!==qData.answer;return(<button key={opt} onClick={()=>{if(qAns)return;setQAns(opt);speak(qData.q);if(opt===qData.answer){const ns=score+10;setScore(ns);addXP(10);if(ns>=vp.length*10*0.8)setTimeout(()=>setCelebrate({s:Math.round(ns/10),t:vp.length,xp:ns}),1400);}setTimeout(()=>genQ(sel.n),1300);}} className="ex-option" style={{background:ok?"#d4f5b0":bad?"#ffd5d5":undefined,borderColor:ok?"var(--green)":bad?"var(--red)":undefined,color:ok?"#2a7000":bad?"#8b0000":undefined}}>{opt}</button>);})}</div>
+      {qAns&&(<div className="pop" style={{marginTop:11}}><div style={{color:qAns===qData.answer?"var(--green)":"var(--red)",fontWeight:800,marginBottom:3,fontSize:14}}>{qAns===qData.answer?"🎉 +10 XP":"❌ "+qData.answer}</div><div style={{color:"var(--text2)",fontSize:11}}>{qData.ex}</div></div>)}
     </div>):null}
-    {vp.length<2&&<div style={{...cs.card,textAlign:"center",padding:28,color:"var(--muted)"}}>Not enough vocab for quiz yet.</div>}
-    {!qData&&vp.length>=2&&<Btn onClick={()=>genQ(sel.n)} bg="var(--red)" color="#fff" style={{width:"100%",padding:"11px",fontSize:14,marginTop:8}}>Start Quiz ⚔️</Btn>}
+    {vp.length<2&&<div className="card" style={{textAlign:"center",padding:28,color:"var(--text2)"}}>Not enough vocab yet.</div>}
+    {!qData&&vp.length>=2&&<button onClick={()=>genQ(sel.n)} className="btn btn-danger" style={{width:"100%",padding:"13px",fontSize:15,marginTop:8}}>Start Quiz ⚔️</button>}
   </div>);}
-  if(sel){const vocab=gV(sel.n);const gram=gG(sel.n);const fcCard=vocab.length>0?vocab[fcIdx%vocab.length]:null;return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:11}}><Btn onClick={()=>{setSel(null);setFcIdx(0);setFcFlip(false);setGIdx(-1);setTab("vocab");}} style={{padding:"5px 10px",fontSize:11}}>← Lessons</Btn><div style={{flex:1}}><div style={{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}><span style={{fontFamily:"'Playfair Display',serif",fontSize:15}}>第{sel.n}課 · {sel.title}</span><Tag lv={sel.lvl}/></div></div><span style={{fontSize:20}}>{sel.icon}</span></div>
-    <div style={{background:"var(--surface)",borderRadius:9,padding:"9px 12px",marginBottom:11,fontSize:11,color:"var(--soft)"}}>📚 <strong style={{color:"var(--text)"}}>Focus:</strong> {sel.topic}</div>
-    <div style={{display:"flex",gap:6,marginBottom:11}}>{["vocab","cards","grammar"].map(t=>(<button key={t} onClick={()=>setTab(t)} style={{flex:1,background:tab===t?"var(--red)":"var(--card)",border:`1px solid ${tab===t?"var(--red)":"var(--border)"}`,borderRadius:7,padding:"7px 3px",color:tab===t?"#fff":"var(--soft)",cursor:"pointer",fontSize:10,fontWeight:600,fontFamily:"'DM Sans',sans-serif"}}>{t==="vocab"?`📖 Words (${vocab.length})`:t==="cards"?"🃏 Flashcards":`📐 Grammar (${gram.length})`}</button>))}</div>
-    {tab==="vocab"&&(<div>{vocab.length===0&&<div style={{...cs.card,textAlign:"center",padding:28,color:"var(--muted)"}}>Coming soon!</div>}<div style={{display:"flex",flexDirection:"column",gap:7}}>{vocab.map((v,i)=>(<div key={i} style={{...cs.card}}><div style={{display:"flex",alignItems:"center",gap:7}}><span style={{fontSize:19,fontFamily:"serif",fontWeight:700}}>{v.jp}</span><SpeakBtn text={v.jp}/><span style={{color:"var(--muted)",fontSize:11}}>{v.r}</span><span style={{marginLeft:"auto",color:lvC[v.lv]||"var(--text)",fontWeight:600,fontSize:12}}>{v.en}</span></div><div style={{color:"var(--muted)",fontSize:10,marginTop:4}}>{v.ex}</div></div>))}</div>{vocab.length>0&&(<div style={{display:"flex",gap:7,marginTop:9}}><Btn onClick={()=>setTab("cards")} bg="var(--blue)" color="#fff" style={{flex:1}}>🃏 Study Cards</Btn><Btn onClick={()=>{setQMode(true);genQ(sel.n);}} bg="var(--red)" color="#fff" style={{flex:1}}>⚔️ Quiz Me</Btn></div>)}</div>)}
-    {tab==="cards"&&fcCard&&(<div><div style={{color:"var(--muted)",fontSize:10,marginBottom:10,textAlign:"center"}}>{(fcIdx%vocab.length)+1} of {vocab.length}</div>
-      <div className="fc-wrap" onClick={()=>{setFcFlip(p=>!p);if(!fcFlip)speak(fcCard.jp);}} style={{cursor:"pointer",marginBottom:11,height:190,position:"relative"}}>
+
+  if(sel){const vocab=gV(sel.n);const gram=gG(sel.n);const fcCard=vocab.length>0?vocab[fcIdx%vocab.length]:null;
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:11}}>
+      <button onClick={()=>{setSel(null);setFcIdx(0);setFcFlip(false);setGIdx(-1);setTab("vocab");}} className="btn btn-secondary" style={{padding:"5px 11px",fontSize:11}}>← Lessons</button>
+      <div style={{flex:1}}><div style={{fontFamily:"'Noto Serif JP',serif",fontSize:16}}>第{sel.n}課 · {sel.title}</div><Tag lv={sel.lvl} sm/></div>
+      <span style={{fontSize:22}}>{sel.icon}</span>
+    </div>
+    <div style={{background:"var(--card2)",borderRadius:10,padding:"9px 12px",marginBottom:11,fontSize:11,color:"var(--text2)"}}>📚 {sel.topic}</div>
+    <div style={{display:"flex",gap:6,marginBottom:11}}>
+      {["vocab","cards","grammar"].map(t=>(<button key={t} onClick={()=>setTab(t)} className="btn" style={{flex:1,background:tab===t?"var(--green)":"var(--card)",color:tab===t?"#fff":"var(--text2)",border:`2px solid ${tab===t?"var(--green)":"var(--border)"}`,padding:"7px 4px",fontSize:10,fontWeight:800}}>{t==="vocab"?`📖 Words (${vocab.length})`:t==="cards"?"🃏 Cards":`📐 Grammar (${gram.length})`}</button>))}
+    </div>
+    {tab==="vocab"&&(<div>
+      {vocab.length===0&&<div className="card" style={{textAlign:"center",padding:28,color:"var(--text2)"}}>Coming soon!</div>}
+      <div style={{display:"flex",flexDirection:"column",gap:7}}>
+        {vocab.map((v,i)=>{const em=getEmoji(v.jp,v.lv);return(<div key={i} className="card" style={{display:"flex",alignItems:"center",gap:10}}>
+          <div style={{width:44,height:44,borderRadius:10,background:lvGrad[v.lv]||lvGrad.n5,display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,flexShrink:0}}>{em}</div>
+          <div style={{flex:1}}>
+            <div style={{display:"flex",alignItems:"center",gap:6}}><span style={{fontFamily:"'Noto Serif JP',serif",fontSize:17,fontWeight:700}}>{v.jp}</span><SpeakBtn text={v.jp}/><span style={{color:"var(--text3)",fontSize:11}}>{v.r}</span></div>
+            <div style={{color:lvC[v.lv],fontWeight:700,fontSize:12}}>{v.en}</div>
+            <div style={{color:"var(--text3)",fontSize:10,marginTop:2}}>{v.ex}</div>
+          </div>
+        </div>);})}
+      </div>
+      {vocab.length>0&&(<div style={{display:"flex",gap:7,marginTop:9}}>
+        <button onClick={()=>setTab("cards")} className="btn btn-secondary" style={{flex:1}}>🃏 Study</button>
+        <button onClick={()=>{setQMode(true);genQ(sel.n);}} className="btn btn-danger" style={{flex:1}}>⚔️ Quiz</button>
+      </div>)}
+    </div>)}
+    {tab==="cards"&&fcCard&&(<div>
+      <div style={{color:"var(--text3)",fontSize:11,marginBottom:10,textAlign:"center",fontWeight:700}}>{(fcIdx%vocab.length)+1} of {vocab.length}</div>
+      <div className="fc-wrap" onClick={()=>{setFcFlip(p=>!p);if(!fcFlip)speak(fcCard.jp);}} style={{cursor:"pointer",marginBottom:11,height:240,position:"relative"}}>
         <div className={`fc-inner${fcFlip?" flipped":""}`} style={{height:"100%"}}>
-          <div className="fc-face" style={{background:"var(--card)",border:"1px solid var(--border)"}}><div style={{display:"flex",alignItems:"center",gap:6}}><span style={{fontSize:42,fontFamily:"serif"}}>{fcCard.jp}</span><SpeakBtn text={fcCard.jp} sz={19}/></div><div style={{color:"var(--muted)",fontSize:14}}>{fcCard.r}</div><p style={{color:"var(--border)",fontSize:10,marginTop:7}}>Tap to flip · 🔊 plays on flip</p></div>
-          <div className="fc-face fc-back" style={{background:"var(--surface)",border:`1px solid ${lvC[sel.lvl]}44`}}><div style={{display:"flex",alignItems:"center",gap:5}}><span style={{fontSize:26,fontFamily:"serif"}}>{fcCard.jp}</span><SpeakBtn text={fcCard.jp}/></div><div style={{fontSize:20,fontWeight:700,color:lvC[sel.lvl]}}>{fcCard.en}</div><div style={{background:"var(--card)",borderRadius:8,padding:"8px 12px",fontSize:11,color:"var(--soft)",width:"90%",textAlign:"center"}}>{fcCard.ex}</div></div>
+          <div className="fc-face" style={{background:lvGrad[sel.lvl]||lvGrad.n5,border:"none",gap:10}}>
+            <div style={{fontSize:60,lineHeight:1}}>{getEmoji(fcCard.jp,fcCard.lv)}</div>
+            <div style={{fontFamily:"'Noto Serif JP',serif",fontSize:26,fontWeight:700,color:"#fff"}}>{fcCard.jp}</div>
+            <div style={{color:"rgba(255,255,255,.6)",fontSize:13}}>{fcCard.r}</div>
+            <div style={{color:"rgba(255,255,255,.35)",fontSize:10}}>Tap to reveal</div>
+          </div>
+          <div className="fc-face fc-back" style={{background:"var(--card)",border:`2px solid ${lvC[sel.lvl]}55`,gap:9}}>
+            <div style={{display:"flex",alignItems:"center",gap:6}}><span style={{fontFamily:"'Noto Serif JP',serif",fontSize:22}}>{fcCard.jp}</span><SpeakBtn text={fcCard.jp}/></div>
+            <div style={{fontSize:22,fontWeight:800,color:lvC[sel.lvl]}}>{fcCard.en}</div>
+            <div style={{background:"var(--card2)",borderRadius:10,padding:"8px 12px",fontSize:11,color:"var(--text2)",width:"92%",textAlign:"center"}}>{fcCard.ex}</div>
+          </div>
         </div>
       </div>
-      <div style={{display:"flex",gap:7}}><Btn onClick={()=>{setFcIdx(p=>(p-1+vocab.length)%vocab.length);setFcFlip(false);}} style={{flex:1}}>← Prev</Btn><Btn onClick={()=>{setFcIdx(p=>(p+1)%vocab.length);setFcFlip(false);addXP(5);}} bg="var(--red)" color="#fff" style={{flex:1}}>Next (+5 XP)</Btn></div>
-      <Btn onClick={()=>{setQMode(true);genQ(sel.n);}} bg="var(--gold)" color="#000" style={{width:"100%",marginTop:7,padding:"9px"}}>⚔️ Quiz this lesson</Btn>
+      <div style={{display:"flex",gap:7}}>
+        <button onClick={()=>{setFcIdx(p=>(p-1+vocab.length)%vocab.length);setFcFlip(false);}} className="btn btn-secondary" style={{flex:1}}>← Prev</button>
+        <button onClick={()=>{setFcIdx(p=>(p+1)%vocab.length);setFcFlip(false);addXP(5);}} className="btn btn-primary" style={{flex:1}}>Next +5XP →</button>
+      </div>
+      <button onClick={()=>{setQMode(true);genQ(sel.n);}} className="btn btn-gold" style={{width:"100%",marginTop:7,padding:"10px"}}>⚔️ Test this lesson</button>
     </div>)}
-    {tab==="cards"&&vocab.length===0&&<div style={{...cs.card,textAlign:"center",padding:28,color:"var(--muted)"}}>No cards yet.</div>}
-    {tab==="grammar"&&(<div style={{display:"flex",flexDirection:"column",gap:8}}>{gram.length===0&&<div style={{...cs.card,textAlign:"center",padding:28,color:"var(--muted)"}}>Coming soon!</div>}{gram.map((g,i)=>(<div key={i} style={{...cs.card,cursor:"pointer",border:`1px solid ${gIdx===i?lvC[sel.lvl]+"55":"var(--border)"}`}} onClick={()=>setGIdx(gIdx===i?-1:i)}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><div><div style={{fontFamily:"serif",fontSize:14,color:lvC[sel.lvl],fontWeight:700,marginBottom:2}}>{g.p}</div><div style={{color:"var(--soft)",fontSize:11}}>{g.m}</div></div><span style={{color:"var(--muted)",fontSize:13,marginLeft:7}}>{gIdx===i?"▲":"▼"}</span></div>{gIdx===i&&(<div className="pop" style={{borderTop:"1px solid var(--border)",marginTop:10,paddingTop:10}}><div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}><span style={{fontFamily:"serif",fontSize:16}}>{g.ex}</span><SpeakBtn text={g.ex}/></div><div style={{color:"var(--soft)",fontSize:11,fontStyle:"italic",marginBottom:7}}>&ldquo;{g.t}&rdquo;</div><div style={{background:"var(--surface)",borderRadius:6,padding:"6px 10px",fontSize:11,color:"var(--gold)"}}>📝 {g.n}</div></div>)}</div>))}</div>)}
+    {tab==="cards"&&vocab.length===0&&<div className="card" style={{textAlign:"center",padding:28,color:"var(--text2)"}}>No cards yet.</div>}
+    {tab==="grammar"&&(<div style={{display:"flex",flexDirection:"column",gap:8}}>
+      {gram.length===0&&<div className="card" style={{textAlign:"center",padding:28,color:"var(--text2)"}}>Coming soon!</div>}
+      {gram.map((g,i)=>(<div key={i} className="card" style={{cursor:"pointer",border:`2px solid ${gIdx===i?lvC[sel.lvl]+"55":"var(--border)"}`}} onClick={()=>setGIdx(gIdx===i?-1:i)}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <div><div style={{fontFamily:"'Noto Serif JP',serif",fontSize:14,color:lvC[sel.lvl],fontWeight:700,marginBottom:2}}>{g.p}</div><div style={{color:"var(--text2)",fontSize:11}}>{g.m}</div></div>
+          <span style={{color:"var(--text3)",fontSize:13}}>{gIdx===i?"▲":"▼"}</span>
+        </div>
+        {gIdx===i&&(<div className="pop" style={{borderTop:"1.5px solid var(--border)",marginTop:10,paddingTop:10}}>
+          <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}><span style={{fontFamily:"'Noto Serif JP',serif",fontSize:15}}>{g.ex}</span><SpeakBtn text={g.ex}/></div>
+          <div style={{color:"var(--text2)",fontSize:11,fontStyle:"italic",marginBottom:7}}>"{g.t}"</div>
+          <div style={{background:"var(--card2)",borderRadius:7,padding:"6px 10px",fontSize:11,color:"var(--gold)"}}>📝 {g.n}</div>
+        </div>)}
+      </div>))}
+    </div>)}
   </div>);}
-  return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <div style={{marginBottom:13}}><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:3}}>📗 Japanese for Everyone</h2><p style={{color:"var(--muted)",fontSize:11}}>27 lessons · Beginner → N3 · Tap a lesson to study</p></div>
-    <div style={{display:"flex",flexDirection:"column",gap:7}}>{JFE_META.map(lesson=>{const vc=gV(lesson.n).length,gc=gG(lesson.n).length;return(<div key={lesson.n} onClick={()=>{setSel(lesson);setTab("vocab");setGIdx(-1);setFcIdx(0);setFcFlip(false);}} style={{...cs.card,display:"flex",alignItems:"center",gap:10,cursor:"pointer",border:`1px solid ${lvC[lesson.lvl]}22`}}><div style={{width:38,height:38,borderRadius:8,background:lvC[lesson.lvl]+"22",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,flexShrink:0}}>{lesson.icon}</div><div style={{flex:1,minWidth:0}}><div style={{display:"flex",alignItems:"center",gap:6,marginBottom:2,flexWrap:"wrap"}}><span style={{fontWeight:700,fontSize:12}}>第{lesson.n}課</span><span style={{fontSize:12}}>{lesson.title}</span><Tag lv={lesson.lvl}/></div><div style={{color:"var(--muted)",fontSize:9,marginBottom:3,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{lesson.topic}</div><div style={{display:"flex",gap:9}}><span style={{color:"var(--blue)",fontSize:9,fontWeight:600}}>📖 {vc} words</span><span style={{color:"var(--green)",fontSize:9,fontWeight:600}}>📐 {gc} grammar</span></div></div><span style={{color:"var(--muted)",fontSize:15,flexShrink:0}}>›</span></div>);})}</div>
+
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{marginBottom:13}}><h2 style={{fontFamily:"'Noto Serif JP',serif",fontSize:21,marginBottom:3}}>📗 Japanese for Everyone</h2><p style={{color:"var(--text3)",fontSize:11}}>27 lessons · Beginner → N3 · Tap to study</p></div>
+    <div style={{display:"flex",flexDirection:"column",gap:7}}>
+      {JFE_META.map(lesson=>{const vc=gV(lesson.n).length,gc=gG(lesson.n).length;return(<div key={lesson.n} onClick={()=>{setSel(lesson);setTab("vocab");setGIdx(-1);setFcIdx(0);setFcFlip(false);}} className="card" style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer",border:`2px solid ${lvC[lesson.lvl]}22`}}>
+        <div style={{width:44,height:44,borderRadius:10,background:lvGrad[lesson.lvl]||lvGrad.n5,display:"flex",alignItems:"center",justifyContent:"center",fontSize:20,flexShrink:0}}>{lesson.icon}</div>
+        <div style={{flex:1,minWidth:0}}>
+          <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:2,flexWrap:"wrap"}}><span style={{fontWeight:800,fontSize:12}}>第{lesson.n}課</span><span style={{fontSize:12}}>{lesson.title}</span><Tag lv={lesson.lvl} sm/></div>
+          <div style={{color:"var(--text3)",fontSize:9,marginBottom:3,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{lesson.topic}</div>
+          <div style={{display:"flex",gap:10}}><span style={{color:"var(--blue)",fontSize:9,fontWeight:700}}>📖 {vc} words</span><span style={{color:"var(--green)",fontSize:9,fontWeight:700}}>📐 {gc} grammar</span></div>
+        </div>
+        <span style={{color:"var(--text3)",fontSize:16,flexShrink:0}}>›</span>
+      </div>);})}
+    </div>
   </div>);
 }
 
+// ── SENTENCE BUILDER ──
 function SentenceScreen({addXP}){
   const [idx,setIdx]=useState(0);const [placed,setPlaced]=useState([]);const [shuffled,setShuffled]=useState([]);const [result,setResult]=useState(null);const [hint,setHint]=useState(false);
   useEffect(()=>{const s=SENTENCES[idx];setShuffled([...s.words].sort(()=>.5-Math.random()));setPlaced([]);setResult(null);setHint(false);},[idx]);
@@ -727,121 +1125,231 @@ function SentenceScreen({addXP}){
   const remove=(i)=>{if(result)return;const w=placed[i];setPlaced(p=>p.filter((_,j)=>j!==i));setShuffled(p=>[...p,w].sort(()=>.5-Math.random()));};
   const check=()=>{const s=SENTENCES[idx];const ok=placed.join("")===s.words.join("");setResult(ok?"correct":"wrong");if(ok){addXP(15);speak(s.words.join(""));}};
   const sent=SENTENCES[idx];
-  return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:6}}>Sentence Builder 🏗</h2>
-    <p style={{color:"var(--muted)",fontSize:11,marginBottom:16}}>Tap tiles to build the correct Japanese sentence</p>
-    <div style={{...cs.card,marginBottom:12}}>
-      <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:3}}><span style={{color:"var(--soft)",fontSize:10}}>🇬🇧 Translate:</span><Tag lv={sent.lv}/></div>
-      <p style={{fontSize:14,fontWeight:600,marginBottom:3}}>&ldquo;{sent.t}&rdquo;</p>
-      <p style={{color:"var(--muted)",fontSize:10,marginBottom:12}}>Structure: {sent.hint}</p>
-      <div style={{minHeight:48,background:"var(--surface)",borderRadius:9,border:`2px dashed ${result==="correct"?"var(--green)":result==="wrong"?"var(--red)":"var(--border)"}`,display:"flex",flexWrap:"wrap",gap:5,padding:"8px 7px",marginBottom:10,alignItems:"center"}}>{placed.length===0&&<span style={{color:"var(--border)",fontSize:11}}>Tap words below...</span>}{placed.map((w,i)=>(<button key={i} onClick={()=>remove(i)} style={{background:result==="correct"?"var(--green)":result==="wrong"?"#e5222233":"var(--red)",border:"none",borderRadius:6,padding:"6px 10px",color:result==="wrong"?"var(--red)":"#fff",fontSize:13,fontFamily:"serif",cursor:result?"default":"pointer"}}>{w}</button>))}</div>
-      <div style={{display:"flex",flexWrap:"wrap",gap:5,marginBottom:12}}>{shuffled.map((w,i)=>(<button key={i} onClick={()=>place(w)} style={{background:"var(--card)",border:"1px solid var(--border)",borderRadius:6,padding:"6px 10px",color:"var(--text)",fontSize:13,fontFamily:"serif",cursor:"pointer"}}>{w}</button>))}</div>
-      <div style={{display:"flex",gap:7}}>
-        {!result?(<><button onClick={check} disabled={placed.length!==sent.words.length} style={{flex:2,background:placed.length===sent.words.length?"var(--red)":"var(--border)",border:"none",borderRadius:8,padding:"9px",color:placed.length===sent.words.length?"#fff":"var(--muted)",fontWeight:600,fontSize:12,cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>Check ✓</button><button onClick={()=>setHint(p=>!p)} style={{flex:1,background:"none",border:"1px solid var(--border)",borderRadius:8,padding:"9px",color:"var(--gold)",fontSize:11,cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>{hint?"Hide":"💡 Hint"}</button></>):(<button onClick={()=>setIdx(p=>(p+1)%SENTENCES.length)} style={{flex:1,background:"var(--green)",border:"none",borderRadius:8,padding:"9px",color:"#fff",fontWeight:600,fontSize:12,cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>Next →</button>)}
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <p style={{color:"var(--text2)",fontSize:12,marginBottom:14}}>Tap tiles to build the sentence in Japanese</p>
+    <div className="card" style={{marginBottom:12}}>
+      <div style={{display:"flex",alignItems:"center",gap:7,marginBottom:5}}><span style={{color:"var(--text2)",fontSize:11}}>🇬🇧 Translate:</span><Tag lv={sent.lv} sm/></div>
+      <p style={{fontSize:15,fontWeight:700,marginBottom:4}}>"{sent.t}"</p>
+      <p style={{color:"var(--text3)",fontSize:11,marginBottom:14}}>Structure: {sent.hint}</p>
+      <div style={{minHeight:52,background:"var(--card2)",borderRadius:11,border:`2.5px dashed ${result==="correct"?"var(--green)":result==="wrong"?"var(--red)":"var(--border)"}`,display:"flex",flexWrap:"wrap",gap:6,padding:"9px 8px",marginBottom:11,alignItems:"center"}}>
+        {placed.length===0&&<span style={{color:"var(--text3)",fontSize:12}}>Tap words below...</span>}
+        {placed.map((w,i)=>(<button key={i} onClick={()=>remove(i)} style={{background:result==="correct"?"var(--green)":result==="wrong"?"#ffd5d5":"var(--green)",border:"none",borderRadius:8,padding:"7px 11px",color:result==="wrong"?"#8b0000":"#fff",fontSize:14,fontFamily:"'Noto Serif JP',serif",cursor:result?"default":"pointer",fontWeight:700}}>{w}</button>))}
       </div>
-      {result&&(<div className="pop" style={{marginTop:9,textAlign:"center"}}><div style={{color:result==="correct"?"var(--green)":"var(--red)",fontWeight:700}}>{result==="correct"?"🎉 Perfect! +15 XP":`❌ Correct: ${sent.words.join("　")}`}</div></div>)}
+      <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:14}}>
+        {shuffled.map((w,i)=>(<button key={i} onClick={()=>place(w)} style={{background:"var(--card2)",border:"2px solid var(--border)",borderRadius:8,padding:"7px 11px",color:"var(--text)",fontSize:14,fontFamily:"'Noto Serif JP',serif",cursor:"pointer",fontWeight:700}}>{w}</button>))}
+      </div>
+      <div style={{display:"flex",gap:8}}>
+        {!result?(<><button onClick={check} disabled={placed.length!==sent.words.length} className="btn" style={{flex:2,padding:"11px",background:placed.length===sent.words.length?"var(--green)":"var(--border)",color:placed.length===sent.words.length?"#fff":"var(--text3)",border:"none",fontWeight:800,fontSize:14}}>Check ✓</button><button onClick={()=>setHint(p=>!p)} className="btn btn-secondary" style={{flex:1,padding:"11px",fontSize:12}}>{hint?"Hide":"💡 Hint"}</button></>):(<button onClick={()=>setIdx(p=>(p+1)%SENTENCES.length)} className="btn btn-primary" style={{flex:1,padding:"11px",fontSize:14}}>Next →</button>)}
+      </div>
+      {hint&&!result&&<div style={{background:"var(--card2)",borderRadius:9,padding:"8px 12px",marginTop:9,fontSize:11,color:"var(--gold)"}}>💡 {sent.hint}</div>}
+      {result&&(<div className="pop" style={{marginTop:9,textAlign:"center"}}><div style={{color:result==="correct"?"var(--green)":"var(--red)",fontWeight:800,fontSize:14}}>{result==="correct"?"🎉 Perfect! +15 XP 🎉":`❌ Answer: ${sent.words.join("　")}`}</div></div>)}
     </div>
-    <div style={{display:"flex",justifyContent:"center",gap:4}}>{SENTENCES.map((_,i)=>(<div key={i} onClick={()=>setIdx(i)} style={{width:7,height:7,borderRadius:4,background:i===idx?"var(--red)":"var(--border)",cursor:"pointer"}}/>))}</div>
+    <div style={{display:"flex",justifyContent:"center",gap:5}}>{SENTENCES.map((_,i)=>(<div key={i} onClick={()=>setIdx(i)} style={{width:8,height:8,borderRadius:4,background:i===idx?"var(--green)":"var(--border)",cursor:"pointer",transition:"background .2s"}}/>))}</div>
   </div>);
 }
 
-function QuizScreen({addXP}){
-  const [section,setSec]=useState("vocab");const [lv,setLv]=useState("n5");const [q,setQ]=useState(null);const [ans,setAns]=useState(null);const [score,setScore]=useState(0);const [total,setTotal]=useState(0);const [combo,setCombo]=useState(0);const [hearts,setHearts]=useState(3);const [done,setDone]=useState(false);
-  const gen=useCallback(()=>{const pool=section==="vocab"?VOCAB.filter(v=>v.lv===lv&&!v.s):KANJI.filter(k=>k.lv===lv);if(!pool.length)return;const c=pool[Math.floor(Math.random()*pool.length)];const all=section==="vocab"?VOCAB:KANJI;const w=all.filter(x=>section==="vocab"?x.en!==c.en:x.m!==c.m).sort(()=>.5-Math.random()).slice(0,3);setQ({q:section==="vocab"?c.jp:c.c,sub:section==="vocab"?c.r:`${c.on}/${c.kun}`,answer:section==="vocab"?c.en:c.m,opts:[...w.map(x=>section==="vocab"?x.en:x.m),section==="vocab"?c.en:c.m].sort(()=>.5-Math.random()),ex:c.ex});setAns(null);},[section,lv]);
+// ── BATTLE ──
+function BattleScreen({addXP}){
+  const [section,setSec]=useState("vocab");const [lv,setLv]=useState("n5");const [q,setQ]=useState(null);const [ans,setAns]=useState(null);const [score,setScore]=useState(0);const [total,setTotal]=useState(0);const [combo,setCombo]=useState(0);const [hearts,setHearts]=useState(3);const [done,setDone]=useState(false);const [celebrate,setCelebrate]=useState(null);
+  const gen=useCallback(()=>{const pool=section==="vocab"?jlptVocab(lv):KANJI.filter(k=>k.lv===lv);if(!pool.length)return;const c=pool[Math.floor(Math.random()*pool.length)];const all=section==="vocab"?VOCAB:KANJI;const w=all.filter(x=>section==="vocab"?x.en!==c.en:x.m!==c.m).sort(()=>.5-Math.random()).slice(0,3);setQ({q:section==="vocab"?c.jp:c.c,emoji:section==="vocab"?getEmoji(c.jp,c.lv):"",sub:section==="vocab"?c.r:`${c.on}/${c.kun}`,answer:section==="vocab"?c.en:c.m,opts:[...w.map(x=>section==="vocab"?x.en:x.m),section==="vocab"?c.en:c.m].sort(()=>.5-Math.random()),ex:c.ex});setAns(null);},[section,lv]);
   useEffect(()=>{gen();},[section,lv]);
-  const handleAns=(opt)=>{if(ans||!q)return;setAns(opt);setTotal(p=>p+1);speak(q.q);if(opt===q.answer){const pts=10+combo*3;setScore(p=>p+pts);setCombo(p=>p+1);addXP(pts);}else{setCombo(0);setHearts(p=>{const n=p-1;if(n<=0)setDone(true);return n;});}setTimeout(()=>{if(hearts>1||opt===q?.answer)gen();},1300);};
+  const handleAns=(opt)=>{if(ans||!q)return;setAns(opt);setTotal(p=>p+1);speak(q.q);if(opt===q.answer){const pts=10+combo*3;setScore(p=>p+pts);setCombo(p=>p+1);addXP(pts);}else{setCombo(0);setHearts(p=>{const n=p-1;if(n<=0){setDone(true);}return Math.max(0,n);});}setTimeout(()=>{if(hearts>1)gen();},1200);};
   const reset=()=>{setScore(0);setTotal(0);setCombo(0);setHearts(3);setDone(false);gen();};
-  if(done)return(<div style={{padding:14,maxWidth:560,margin:"0 auto",textAlign:"center"}}><div style={{...cs.card,padding:"34px 20px",marginTop:16}}><div style={{fontSize:56,marginBottom:11}}>{total>0&&(score/total)>8?"🏆":"💪"}</div><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:21,marginBottom:7}}>Battle Complete!</h2><div style={{fontSize:38,fontWeight:700,color:"var(--gold)",marginBottom:5}}>{score} pts</div><div style={{color:"var(--muted)",marginBottom:20}}>{total} questions</div><Btn onClick={reset} bg="var(--red)" color="#fff" style={{fontSize:14,padding:"10px 26px"}}>⚔️ Play Again</Btn></div></div>);
-  return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:11}}><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,flex:1}}>⚔️ Battle Mode</h2><div style={{display:"flex",gap:3}}>{[1,2,3].map(i=><span key={i} style={{fontSize:18}}>{i<=hearts?"❤️":"🖤"}</span>)}</div></div>
-    <div style={{display:"flex",gap:6,marginBottom:7,flexWrap:"wrap"}}>{["vocab","kanji"].map(s=>(<Btn key={s} onClick={()=>setSec(s)} bg={section===s?"var(--red)":"var(--card)"} color={section===s?"#fff":"var(--soft)"}>{s==="vocab"?"📖 Vocab":"漢 Kanji"}</Btn>))}</div>
-    <div style={{display:"flex",gap:4,marginBottom:11,flexWrap:"wrap"}}>{LEVELS.map(l=>(<Btn key={l} onClick={()=>setLv(l)} bg={lv===l?lvC[l]:"var(--card)"} color={lv===l?"#fff":lvC[l]} style={{border:`1px solid ${lvC[l]}44`,padding:"4px 8px",fontSize:10}}>{l.toUpperCase()}</Btn>))}</div>
-    <div style={{display:"flex",gap:7,marginBottom:11}}>{[{l:"Score",v:score,c:"var(--gold)"},{l:combo>0?"Combo🔥":"Combo",v:`${combo}x`,c:combo>2?"var(--red)":"var(--muted)"},{l:"Total",v:total,c:"var(--blue)"}].map(s=>(<div key={s.l} style={{flex:1,...cs.card,padding:"8px 4px",textAlign:"center"}}><div style={{color:s.c,fontWeight:700,fontSize:16}}>{s.v}</div><div style={{color:"var(--muted)",fontSize:9}}>{s.l}</div></div>))}</div>
-    {q&&(<div className="pop" style={{...cs.card,textAlign:"center",padding:"22px 15px",marginBottom:11}}>
-      <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:6,marginBottom:4}}><span style={{fontSize:section==="vocab"?40:66,fontFamily:"serif"}}>{q.q}</span><SpeakBtn text={q.q} sz={18}/></div>
-      {q.sub&&<div style={{color:"var(--muted)",fontSize:11,marginBottom:12}}>{q.sub}</div>}
-      <p style={{color:"var(--soft)",fontSize:11,marginBottom:15}}>What does this mean?</p>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>{q.opts.map(opt=>{const ok=ans&&opt===q.answer,bad=ans===opt&&opt!==q.answer;return(<button key={opt} onClick={()=>handleAns(opt)} style={{background:ok?"var(--green)":bad?"var(--red)":"var(--card)",border:`1px solid ${ok?"var(--green)":bad?"var(--red)":"var(--border)"}`,borderRadius:10,padding:"11px 6px",color:(ok||bad)?"#fff":"var(--text)",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif",fontWeight:500,transition:"all .2s"}}>{opt}</button>);})}</div>
-      {ans&&(<div className="pop" style={{marginTop:10}}><div style={{color:ans===q.answer?"var(--green)":"var(--red)",fontWeight:700,marginBottom:3}}>{ans===q.answer?`🎉 +${10+(combo-1)*3}pts Combo:${combo}x`:"❌ Keep going!"}</div><div style={{color:"var(--soft)",fontSize:10}}>{q.ex}</div></div>)}
+  if(done||celebrate)return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <CelebrationScreen score={score} total={total*10} xpEarned={score} onContinue={reset} label="Battle Complete!"/>
+  </div>);
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:12}}><h2 style={{fontFamily:"'Noto Serif JP',serif",fontSize:20,flex:1}}>⚔️ Battle Mode</h2><div style={{display:"flex",gap:3}}>{[1,2,3].map(i=><span key={i} style={{fontSize:20}}>{i<=hearts?"❤️":"🖤"}</span>)}</div></div>
+    <div style={{display:"flex",gap:6,marginBottom:7,flexWrap:"wrap"}}>{["vocab","kanji"].map(s=>(<button key={s} onClick={()=>setSec(s)} className="btn" style={{background:section===s?"var(--red)":"var(--card)",color:section===s?"#fff":"var(--text2)",border:`2px solid ${section===s?"var(--red)":"var(--border)"}`,padding:"8px 14px",fontWeight:800}}>{s==="vocab"?"📖 Vocab":"漢 Kanji"}</button>))}</div>
+    <div style={{display:"flex",gap:5,marginBottom:12,flexWrap:"wrap"}}>{LEVELS.map(l=>(<button key={l} onClick={()=>setLv(l)} className="btn" style={{background:lv===l?lvC[l]:"var(--card)",color:lv===l?"#fff":lvC[l],border:`2px solid ${lvC[l]}44`,padding:"5px 9px",fontSize:11,fontWeight:800}}>{l.toUpperCase()}</button>))}</div>
+    <div style={{display:"flex",gap:7,marginBottom:12}}>{[{l:"Score",v:score,c:"var(--gold)",e:"⚡"},{l:combo>1?"Combo!":"Combo",v:`${combo}x`,c:combo>2?"var(--red)":"var(--text2)",e:"🔥"},{l:"Total",v:total,c:"var(--blue)",e:"📝"}].map(s=>(<div key={s.l} className="card" style={{flex:1,textAlign:"center",padding:"8px 4px"}}><div style={{fontSize:14}}>{s.e}</div><div style={{color:s.c,fontWeight:800,fontSize:16}}>{s.v}</div><div style={{color:"var(--text3)",fontSize:9,fontWeight:700}}>{s.l}</div></div>))}</div>
+    {q&&(<div className="pop card" style={{textAlign:"center",padding:"22px 15px",marginBottom:12}}>
+      {q.emoji&&<div style={{fontSize:48,marginBottom:6}}>{q.emoji}</div>}
+      <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:7,marginBottom:4}}><span style={{fontFamily:"'Noto Serif JP',serif",fontSize:section==="vocab"?36:58,fontWeight:700}}>{q.q}</span><SpeakBtn text={q.q} sz={18}/></div>
+      {q.sub&&<div style={{color:"var(--text3)",fontSize:11,marginBottom:14}}>{q.sub}</div>}
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>
+        {q.opts.map(opt=>{const ok=ans&&opt===q.answer,bad=ans===opt&&opt!==q.answer;return(<button key={opt} onClick={()=>handleAns(opt)} className="ex-option" style={{background:ok?"#d4f5b0":bad?"#ffd5d5":undefined,borderColor:ok?"var(--green)":bad?"var(--red)":undefined,color:ok?"#2a7000":bad?"#8b0000":undefined}}>{opt}</button>);})}
+      </div>
+      {ans&&(<div className="pop" style={{marginTop:10}}><div style={{color:ans===q.answer?"var(--green)":"var(--red)",fontWeight:800,fontSize:14}}>{ans===q.answer?`🎉 +${10+(combo-1)*3}pts  Combo ${combo}x`:"❌ Keep going!"}</div><div style={{color:"var(--text2)",fontSize:10,marginTop:3}}>{q.ex}</div></div>)}
     </div>)}
   </div>);
 }
 
+// ── GRAMMAR ──
 function GrammarScreen(){
   const [lv,setLv]=useState("n5");const [src,setSrc]=useState("jlpt");const [open,setOpen]=useState(-1);
   const items=GRAMMAR.filter(g=>g.lv===lv&&(src==="jfe"?!!g.s:!g.s));
-  return(<div style={{padding:14,maxWidth:560,margin:"0 auto"}}>
-    <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:12}}>Grammar 文法</h2>
-    <div style={{display:"flex",gap:6,marginBottom:8}}>{["jlpt","jfe"].map(s=>(<Btn key={s} onClick={()=>{setSrc(s);setOpen(-1);}} bg={src===s?"var(--purple)":"var(--card)"} color={src===s?"#fff":"var(--soft)"}>{s==="jlpt"?"🎓 JLPT":"📗 JFE Book"}</Btn>))}</div>
-    <div style={{display:"flex",gap:5,marginBottom:16,flexWrap:"wrap"}}>{["n5","n4","n3","n2","n1"].map(l=>(<Btn key={l} onClick={()=>{setLv(l);setOpen(-1);}} bg={lv===l?lvC[l]:"var(--card)"} color={lv===l?"#fff":lvC[l]} style={{border:`1px solid ${lvC[l]}44`,padding:"6px 11px"}}>{l.toUpperCase()}</Btn>))}</div>
-    {items.length===0&&<div style={{...cs.card,textAlign:"center",padding:30,color:"var(--muted)"}}>No patterns for this selection.</div>}
-    <div style={{display:"flex",flexDirection:"column",gap:8}}>{items.map((g,i)=>(<div key={i} style={{...cs.card,cursor:"pointer",border:`1px solid ${open===i?lvC[lv]+"55":"var(--border)"}`}} onClick={()=>setOpen(open===i?-1:i)}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><div><div style={{fontFamily:"serif",fontSize:14,color:lvC[lv],fontWeight:700,marginBottom:2}}>{g.p}</div><div style={{color:"var(--soft)",fontSize:11}}>{g.m}</div></div><span style={{color:"var(--muted)",fontSize:12,marginLeft:7}}>{open===i?"▲":"▼"}</span></div>{open===i&&(<div className="pop" style={{borderTop:"1px solid var(--border)",marginTop:10,paddingTop:10}}><div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}><span style={{fontFamily:"serif",fontSize:16}}>{g.ex}</span><SpeakBtn text={g.ex}/></div><div style={{color:"var(--soft)",fontSize:11,fontStyle:"italic",marginBottom:7}}>&ldquo;{g.t}&rdquo;</div><div style={{background:"var(--surface)",borderRadius:6,padding:"6px 10px",fontSize:11,color:"var(--gold)"}}>📝 {g.n}</div></div>)}</div>))}</div>
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{display:"flex",gap:7,marginBottom:9}}>
+      {["jlpt","jfe"].map(s=>(<button key={s} onClick={()=>{setSrc(s);setOpen(-1);}} className="btn" style={{flex:1,background:src===s?"var(--purple)":"var(--card)",color:src===s?"#fff":"var(--text2)",border:`2px solid ${src===s?"var(--purple)":"var(--border)"}`,fontWeight:800}}>{s==="jlpt"?"🎓 JLPT Patterns":"📗 JFE Textbook"}</button>))}
+    </div>
+    <div style={{display:"flex",gap:5,marginBottom:16,flexWrap:"wrap"}}>{["n5","n4","n3","n2","n1"].map(l=>(<button key={l} onClick={()=>{setLv(l);setOpen(-1);}} className="btn" style={{background:lv===l?lvC[l]:"var(--card)",color:lv===l?"#fff":lvC[l],border:`2px solid ${lvC[l]}44`,padding:"7px 13px",fontWeight:800}}>{l.toUpperCase()}</button>))}</div>
+    {items.length===0&&<div className="card" style={{textAlign:"center",padding:30,color:"var(--text2)"}}>No patterns for this selection.</div>}
+    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+      {items.map((g,i)=>(<div key={i} className="card" style={{cursor:"pointer",border:`2px solid ${open===i?lvC[lv]+"77":"var(--border)"}`}} onClick={()=>setOpen(open===i?-1:i)}>
+        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <div><div style={{fontFamily:"'Noto Serif JP',serif",fontSize:14,color:lvC[lv],fontWeight:700,marginBottom:2}}>{g.p}</div><div style={{color:"var(--text2)",fontSize:11}}>{g.m}</div></div>
+          <span style={{color:"var(--text3)",fontSize:12}}>{open===i?"▲":"▼"}</span>
+        </div>
+        {open===i&&(<div className="pop" style={{borderTop:"1.5px solid var(--border)",marginTop:10,paddingTop:10}}>
+          <div style={{display:"flex",alignItems:"center",gap:6,marginBottom:4}}><span style={{fontFamily:"'Noto Serif JP',serif",fontSize:15}}>{g.ex}</span><SpeakBtn text={g.ex}/></div>
+          <div style={{color:"var(--text2)",fontSize:11,fontStyle:"italic",marginBottom:7}}>"{g.t}"</div>
+          <div style={{background:"var(--card2)",borderRadius:7,padding:"6px 10px",fontSize:11,color:"var(--gold)"}}>📝 {g.n}</div>
+        </div>)}
+      </div>))}
+    </div>
   </div>);
 }
 
+// ── AI TUTOR ──
 function TutorScreen(){
-  const [msgs,setMsgs]=useState([{role:"assistant",content:"こんにちは！🎌 I'm your Japanese AI tutor.\n\nYou're an ALT in Fukuoka using the Japanese for Everyone workbook — great combo for learning! Ask me anything: a JFE lesson, grammar, vocab, or just practice chatting in Japanese.\n\nどうぞ！"}]);
+  const [msgs,setMsgs]=useState([{role:"assistant",content:"こんにちは！🎌 I'm your AI Japanese tutor.\n\nYou're an ALT in Fukuoka using the Japanese for Everyone workbook — perfect setup for learning! Ask me anything:\n• Practice a JFE lesson  \n• Explain a grammar point\n• Chat in Japanese with corrections\n• JLPT N4 prep questions\n\nどうぞ！What do you want to work on?"}]);
   const [input,setInput]=useState("");const [loading,setLoading]=useState(false);const ref=useRef(null);
-  useEffect(()=>{if(ref.current)ref.current.scrollTop=ref.current.scrollHeight;},[msgs]);
+  useEffect(()=>{if(ref.current)ref.current.scrollTop=ref.current.scrollHeight;},[msgs,loading]);
   const send=async()=>{
     if(!input.trim()||loading)return;
     const userMsg={role:"user",content:input};const history=[...msgs,userMsg];
     setMsgs(history);setInput("");setLoading(true);
     try{
-      const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:`You are a warm Japanese language tutor in the 日本語先生 app. The student is an ALT teacher in Fukuoka, Japan, using the Japanese for Everyone workbook (27 lessons, Beginner to N3) and studying JLPT up to N1.\n\nStyle: Show Japanese with reading (日本語(にほんご)); add romaji for N5 and below; connect to their daily life teaching in Fukuoka; give 2-3 short examples for grammar; correct gently; reference JFE lessons when relevant (e.g. "JFE Lesson 7 covers this!"); be concise for mobile; encourage when they write Japanese.`,messages:history})});
+      const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,system:`You are a warm, expert Japanese language tutor inside the 日本語先生 (Nihongo Sensei) app. The student is Mercy, an ALT teacher in Fukuoka, Japan, targeting JLPT N4. She uses the Japanese for Everyone (JFE) workbook (27 lessons, Beginner–N3).\n\nStyle rules:\n- Show Japanese with furigana: 日本語(にほんご) format\n- For N5 and below, add romaji\n- Connect examples to daily ALT life in Fukuoka (school, train, shopping)\n- For grammar, give 2-3 short practical examples\n- Correct gently — always show the correct form\n- Reference JFE lessons when relevant: "JFE Lesson 7 covers ～つもりです!"\n- Be encouraging and warm\n- Mobile-friendly: be concise, use short paragraphs\n- When she writes Japanese, praise it and correct any errors kindly`,messages:history})});
       const data=await res.json();
-      setMsgs(p=>[...p,{role:"assistant",content:data.content?.[0]?.text||"すみません、エラーです。Please try again! 🙏"}]);
+      setMsgs(p=>[...p,{role:"assistant",content:data.content?.[0]?.text||"エラーです。Please try again! 🙏"}]);
     }catch{setMsgs(p=>[...p,{role:"assistant",content:"接続エラー。Please try again! 🙏"}]);}
     setLoading(false);
   };
-  return(<div style={{padding:"13px 13px 0",maxWidth:560,margin:"0 auto",display:"flex",flexDirection:"column",height:"calc(100vh - 118px)"}}>
-    <div style={{display:"flex",alignItems:"center",gap:9,marginBottom:12,flexShrink:0}}><div style={{width:36,height:36,borderRadius:18,background:"var(--purple)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>🤖</div><div><h2 style={{fontFamily:"'Playfair Display',serif",fontSize:18}}>AI Tutor</h2><p style={{color:"var(--green)",fontSize:9}}>● Online · Claude · JFE-aware</p></div></div>
-    <div ref={ref} style={{flex:1,overflowY:"auto",display:"flex",flexDirection:"column",gap:9,paddingBottom:6}}>
-      {msgs.map((m,i)=>(<div key={i} style={{display:"flex",justifyContent:m.role==="user"?"flex-end":"flex-start"}}><div style={{maxWidth:"87%",background:m.role==="user"?"var(--red)":"var(--card)",borderRadius:m.role==="user"?"13px 13px 3px 13px":"13px 13px 13px 3px",padding:"10px 12px",fontSize:12,lineHeight:1.7,color:"var(--text)",border:m.role==="assistant"?"1px solid var(--border)":"none",whiteSpace:"pre-wrap"}}>{m.content}</div></div>))}
-      {loading&&(<div style={{display:"flex",justifyContent:"flex-start"}}><div style={{...cs.card,padding:"10px 13px",borderRadius:"13px 13px 13px 3px"}}><span className="pulsing" style={{color:"var(--muted)",fontSize:11}}>考えています… (Thinking…)</span></div></div>)}
+  const suggestions=["Explain ～たら","Quiz me on Lesson 7","What's the difference between は and が?","How do I say I'm an ALT?","Practice N4 grammar"];
+  return(<div style={{padding:"13px 14px 0",maxWidth:560,margin:"0 auto",display:"flex",flexDirection:"column",height:"calc(100vh - 118px)"}}>
+    <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10,flexShrink:0}}>
+      <div style={{width:38,height:38,borderRadius:19,background:"linear-gradient(135deg,var(--purple),#5555ff)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>🤖</div>
+      <div><div style={{fontFamily:"'Noto Serif JP',serif",fontSize:17,fontWeight:700}}>AI Tutor</div><div style={{color:"var(--green)",fontSize:9,fontWeight:700}}>● ONLINE · JFE-aware · JLPT N4 focus</div></div>
     </div>
-    <div style={{...cs.card,display:"flex",gap:6,padding:8,marginTop:6,flexShrink:0}}>
-      <input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&!e.shiftKey&&send()} placeholder="Ask in Japanese or English…" style={{flex:1,background:"var(--surface)",border:"1px solid var(--border)",borderRadius:8,padding:"8px 11px",color:"var(--text)",fontSize:12,outline:"none"}}/>
-      <button onClick={send} disabled={loading} style={{background:loading?"var(--border)":"var(--red)",border:"none",borderRadius:8,padding:"8px 13px",color:"#fff",fontSize:16,cursor:"pointer"}}>→</button>
+    {msgs.length===1&&(<div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:10,flexShrink:0}}>
+      {suggestions.map(s=>(<button key={s} onClick={()=>{setInput(s);}} style={{background:"var(--card2)",border:"1.5px solid var(--border)",borderRadius:18,padding:"5px 11px",fontSize:11,color:"var(--text2)",cursor:"pointer",fontWeight:700,fontFamily:"'Nunito',sans-serif"}}>{s}</button>))}
+    </div>)}
+    <div ref={ref} style={{flex:1,overflowY:"auto",display:"flex",flexDirection:"column",gap:10,paddingBottom:8}}>
+      {msgs.map((m,i)=>(<div key={i} style={{display:"flex",justifyContent:m.role==="user"?"flex-end":"flex-start"}}>
+        <div style={{maxWidth:"88%",background:m.role==="user"?"var(--green)":"var(--card)",borderRadius:m.role==="user"?"18px 18px 4px 18px":"18px 18px 18px 4px",padding:"11px 14px",fontSize:13,lineHeight:1.7,color:m.role==="user"?"#fff":"var(--text)",border:m.role==="assistant"?"1.5px solid var(--border)":"none",whiteSpace:"pre-wrap",fontFamily:"'Nunito',sans-serif"}}>{m.content}</div>
+      </div>))}
+      {loading&&(<div style={{display:"flex",justifyContent:"flex-start"}}><div className="card" style={{padding:"11px 14px",borderRadius:"18px 18px 18px 4px"}}><span className="pulsing" style={{color:"var(--text3)",fontSize:12,fontWeight:700}}>考えています… ✦</span></div></div>)}
+    </div>
+    <div className="card" style={{display:"flex",gap:7,padding:8,marginTop:6,flexShrink:0}}>
+      <input value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>e.key==="Enter"&&!e.shiftKey&&send()} placeholder="Ask in Japanese or English…" style={{flex:1,background:"var(--card2)",border:"1.5px solid var(--border)",borderRadius:11,padding:"9px 13px",color:"var(--text)",fontSize:13}}/>
+      <button onClick={send} disabled={loading} style={{background:loading?"var(--border)":"var(--green)",border:"none",borderRadius:11,padding:"9px 15px",color:"#fff",fontSize:18,fontWeight:800,cursor:"pointer"}}>→</button>
     </div>
   </div>);
 }
 
+// ── MORE SCREEN ──
+function MoreScreen({setScreen}){
+  const items=[{id:"kana",e:"あ",l:"Kana Charts",s:"46 Hiragana + Katakana"},{id:"kanji",e:"漢",l:"Kanji",s:"N5–N1 flashcards"},{id:"grammar",e:"📐",l:"Grammar",s:"JLPT + JFE patterns"},{id:"sentences",e:"🏗",l:"Sentence Builder",s:"Build Japanese sentences"}];
+  return(<div style={{padding:"0 14px 14px",maxWidth:560,margin:"0 auto"}}>
+    <div style={{fontSize:10,color:"var(--text3)",letterSpacing:".08em",textTransform:"uppercase",marginBottom:12,fontWeight:700}}>More tools</div>
+    <div style={{display:"flex",flexDirection:"column",gap:8}}>
+      {items.map(t=>(<div key={t.id} onClick={()=>setScreen(t.id)} className="card" style={{display:"flex",alignItems:"center",gap:12,cursor:"pointer"}}>
+        <div style={{width:44,height:44,borderRadius:11,background:"linear-gradient(135deg,#1a3a6b,#0d2a4d)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:22,fontFamily:t.id==="kana"||t.id==="kanji"?"'Noto Serif JP',serif":"inherit",flexShrink:0}}>{t.e}</div>
+        <div><div style={{fontWeight:800,fontSize:14}}>{t.l}</div><div style={{color:"var(--text3)",fontSize:11}}>{t.s}</div></div>
+        <span style={{marginLeft:"auto",color:"var(--text3)",fontSize:16}}>›</span>
+      </div>))}
+    </div>
+  </div>);
+}
+
+// ══════════════════════════════════════════
+// MAIN APP
+// ══════════════════════════════════════════
 function App(){
-  const [screen,setScreen]=useState("home");const [xp,setXp]=useState(0);const [streak,setStreak]=useState(3);const [xpAnim,setXpAnim]=useState(null);const [fcDone,setFcDone]=useState(0);
-  const addXP=(n)=>{setXp(p=>p+n);setXpAnim(`+${n} XP`);setTimeout(()=>setXpAnim(null),1200);};
-  const NAV=[{id:"home",icon:"🏠",label:"Home"},{id:"kana",icon:"あ",label:"Kana"},{id:"kanji",icon:"漢",label:"Kanji"},{id:"flashcard",icon:"🃏",label:"Cards"},{id:"textbook",icon:"📗",label:"Book"},{id:"sentences",icon:"🏗",label:"Build"},{id:"quiz",icon:"⚔️",label:"Battle"},{id:"grammar",icon:"📐",label:"Grammar"},{id:"tutor",icon:"🤖",label:"AI"}];
-  return(<div style={{minHeight:"100vh",background:"var(--bg)",color:"var(--text)",fontFamily:"'DM Sans',sans-serif",paddingBottom:66,overflowX:"hidden"}}>
-    {xpAnim&&<div className="xpf" style={{position:"fixed",top:60,right:13,background:"var(--gold)",color:"#000",fontWeight:700,fontSize:12,borderRadius:17,padding:"4px 10px",zIndex:999}}>{xpAnim}</div>}
-    <div style={{background:"var(--surface)",borderBottom:"1px solid var(--border)",padding:"9px 13px",display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,zIndex:100}}>
-      <span style={{fontFamily:"'Playfair Display',serif",fontSize:16,color:"var(--red)"}}>日本語先生</span>
-      <div style={{display:"flex",gap:11,alignItems:"center"}}><span style={{color:"var(--gold)",fontWeight:700,fontSize:11}}>⚡ {xp} XP</span><span style={{color:"var(--red)",fontWeight:700,fontSize:11}}>{streak}🔥</span></div>
+  const [screen,setScreen]=useState("home");
+  const [xp,setXp]=useState(()=>LS.get('xp',0));
+  const [streak,setStreak]=useState(()=>initStreak());
+  const [fcDone,setFcDone]=useState(()=>LS.get('fcDone',0));
+  const [xpAnim,setXpAnim]=useState(null);
+  const [initLv,setInitLv]=useState("n5");
+  const [darkMode,setDarkMode]=useState(()=>LS.get('dark',true));
+
+  useEffect(()=>{LS.set('xp',xp);},[xp]);
+  useEffect(()=>{LS.set('fcDone',fcDone);},[fcDone]);
+  useEffect(()=>{
+    const today=new Date().toDateString();
+    const last=LS.get('lastStudied','');
+    if(last!==today){const yesterday=new Date(Date.now()-864e5).toDateString();const s=last===yesterday?streak+1:1;setStreak(s);LS.set('streak',s);LS.set('lastStudied',today);}
+  },[]);
+  useEffect(()=>{document.documentElement.className=darkMode?"":"light";},[darkMode]);
+
+  const addXP=(n)=>{setXp(p=>p+n);setXpAnim(`+${n} XP`);setTimeout(()=>setXpAnim(null),1300);};
+
+  const NAV=[
+    {id:"home",icon:"🏠",label:"Home"},
+    {id:"study",icon:"📖",label:"Study"},
+    {id:"textbook",icon:"📗",label:"Book"},
+    {id:"battle",icon:"⚔️",label:"Battle"},
+    {id:"more",icon:"···",label:"More"},
+  ];
+
+  const screenTitle={home:"",study:"Vocabulary",textbook:"",battle:"",kana:"Kana あ",kanji:"Kanji 漢",grammar:"Grammar",sentences:"Builder",tutor:"AI Tutor",match:"Match Game",more:""};
+
+  return(<div style={{minHeight:"100vh",background:"var(--bg)",color:"var(--text)",fontFamily:"'Nunito',sans-serif",paddingBottom:70,overflowX:"hidden"}}>
+    {xpAnim&&<div className="xpfloat" style={{top:58,right:14}}>{xpAnim}</div>}
+    {/* Header */}
+    <div style={{background:"var(--surface)",borderBottom:"1.5px solid var(--border)",padding:"9px 14px",display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:0,zIndex:100}}>
+      <div style={{display:"flex",alignItems:"center",gap:8}}>
+        {screen!=="home"&&!["study","textbook","battle","more"].includes(screen)&&<button onClick={()=>setScreen("home")} style={{background:"none",border:"none",color:"var(--text2)",fontSize:18,cursor:"pointer",padding:"0 6px 0 0"}}>←</button>}
+        <span style={{fontFamily:"'Noto Serif JP',serif",fontSize:16,color:"var(--green)",fontWeight:700}}>{screenTitle[screen]||"日本語先生"}</span>
+      </div>
+      <div style={{display:"flex",gap:11,alignItems:"center"}}>
+        <span style={{color:"var(--gold)",fontWeight:800,fontSize:12}}>⚡ {xp}</span>
+        <span style={{color:"var(--orange)",fontWeight:800,fontSize:12}} className={streak>=3?"streak-glow":""}>{streak}🔥</span>
+        <button onClick={()=>setDarkMode(d=>{const n=!d;LS.set('dark',n);return n;})} style={{background:"none",border:"none",fontSize:16,cursor:"pointer"}}>{darkMode?"☀️":"🌙"}</button>
+      </div>
     </div>
-    <div>
-      {screen==="home"&&<HomeScreen xp={xp} streak={streak} fcDone={fcDone} setScreen={setScreen}/>}
-      {screen==="kana"&&<KanaScreen/>}{screen==="kanji"&&<KanjiScreen/>}
-      {screen==="flashcard"&&<FlashcardScreen addXP={addXP} fcDone={fcDone} setFcDone={setFcDone}/>}
+    {/* Screen router */}
+    <div style={{paddingTop:8}}>
+      {screen==="home"&&<HomeScreen xp={xp} streak={streak} fcDone={fcDone} setScreen={setScreen} setInitLv={setInitLv}/>}
+      {screen==="study"&&<StudyScreen addXP={addXP} fcDone={fcDone} setFcDone={setFcDone} initLv={initLv}/>}
       {screen==="textbook"&&<TextbookScreen addXP={addXP}/>}
+      {screen==="battle"&&<BattleScreen addXP={addXP}/>}
+      {screen==="kana"&&<KanaScreen/>}
+      {screen==="kanji"&&<KanjiScreen/>}
+      {screen==="grammar"&&<GrammarScreen/>}
       {screen==="sentences"&&<SentenceScreen addXP={addXP}/>}
-      {screen==="quiz"&&<QuizScreen addXP={addXP}/>}
-      {screen==="grammar"&&<GrammarScreen/>}{screen==="tutor"&&<TutorScreen/>}
+      {screen==="tutor"&&<TutorScreen/>}
+      {screen==="match"&&<div style={{padding:"0 14px"}}><MatchGame pool={jlptVocab("n5").concat(jlptVocab("n4")).slice(0,20)} addXP={addXP} onComplete={(s,t)=>{}}/></div>}
+      {screen==="more"&&<MoreScreen setScreen={setScreen}/>}
     </div>
-    <nav style={{position:"fixed",bottom:0,left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:600,background:"var(--surface)",borderTop:"1px solid var(--border)",display:"flex",zIndex:100}}>
-      {NAV.map(n=>(<button key={n.id} onClick={()=>setScreen(n.id)} style={{flex:1,padding:"6px 1px 4px",background:"none",border:"none",color:screen===n.id?"var(--red)":"var(--muted)",fontSize:7.5,display:"flex",flexDirection:"column",alignItems:"center",gap:2,cursor:"pointer",transition:"color .2s"}}><span style={{fontSize:15,fontFamily:n.id==="kana"||n.id==="kanji"?"serif":"inherit"}}>{n.icon}</span><span style={{fontFamily:"'DM Sans',sans-serif"}}>{n.label}</span></button>))}
+    {/* Bottom nav — 5 tabs */}
+    <nav className="nav-bar">
+      {NAV.map(n=>(<button key={n.id} onClick={()=>setScreen(n.id)} className={`nav-btn${screen===n.id?" active":""}`}>
+        <span className={`nav-icon${n.id==="kana"||n.id==="kanji"?" serif":""}`}>{n.icon}</span>
+        <span>{n.label}</span>
+      </button>))}
     </nav>
   </div>);
 }
 
 document.getElementById('splash')?.remove();
+window.speechSynthesis?.getVoices();
+window.speechSynthesis?.addEventListener?.('voiceschanged',()=>window.speechSynthesis.getVoices());
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
 <script>
 window.addEventListener('load',()=>{
-  try{const cv=document.createElement('canvas');cv.width=512;cv.height=512;const ctx=cv.getContext('2d');ctx.fillStyle='#0c0c12';ctx.fillRect(0,0,512,512);ctx.fillStyle='#e52222';ctx.beginPath();ctx.arc(256,256,218,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0ece4';ctx.font='bold 248px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('日',256,268);const icon=cv.toDataURL('image/png');const al=document.createElement('link');al.rel='apple-touch-icon';al.href=icon;document.head.appendChild(al);const mf={name:'日本語先生 · Nihongo Sensei',short_name:'日本語先生',description:'Japanese learning — Beginner to N1 + JFE workbook',start_url:'./index.html',scope:'./',display:'standalone',background_color:'#0c0c12',theme_color:'#e52222',orientation:'portrait-primary',categories:['education'],lang:'ja',icons:[{src:icon,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};const blob=new Blob([JSON.stringify(mf)],{type:'application/json'});let ml=document.getElementById('manifest-link');if(!ml){ml=document.createElement('link');ml.id='manifest-link';ml.rel='manifest';document.head.appendChild(ml);}ml.href=URL.createObjectURL(blob);}catch(e){console.warn(e);}
-  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn(e));
-  let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setTimeout(()=>{if(!dp)return;const b=document.createElement('div');b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:#e52222;color:#fff;padding:9px 17px;border-radius:21px;font-family:DM Sans,sans-serif;font-size:12px;font-weight:600;cursor:pointer;z-index:200;box-shadow:0 4px 16px rgba(229,34,34,.5);white-space:nowrap;';b.textContent='📲 Add to Home Screen';b.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;}b.remove();};document.body.appendChild(b);setTimeout(()=>b?.remove(),9000);},3000);});
+  try{
+    const cv=document.createElement('canvas');cv.width=512;cv.height=512;
+    const ctx=cv.getContext('2d');
+    ctx.fillStyle='#0f0f1a';ctx.fillRect(0,0,512,512);
+    ctx.fillStyle='#58cc02';ctx.beginPath();ctx.arc(256,256,220,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ffffff';ctx.font='bold 220px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('日',256,270);
+    const icon=cv.toDataURL('image/png');
+    const al=document.createElement('link');al.rel='apple-touch-icon';al.href=icon;document.head.appendChild(al);
+    const mf={name:'日本語先生 · Nihongo Sensei',short_name:'日本語先生',start_url:'./index.html',scope:'./',display:'standalone',background_color:'#0f0f1a',theme_color:'#58cc02',orientation:'portrait-primary',categories:['education'],lang:'ja',icons:[{src:icon,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+    const blob=new Blob([JSON.stringify(mf)],{type:'application/json'});
+    let ml=document.getElementById('manifest-link');
+    if(!ml){ml=document.createElement('link');ml.id='manifest-link';ml.rel='manifest';document.head.appendChild(ml);}
+    ml.href=URL.createObjectURL(blob);
+  }catch(e){}
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;setTimeout(()=>{if(!dp)return;const b=document.createElement('div');b.style.cssText='position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#58cc02;color:#fff;padding:10px 18px;border-radius:22px;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;cursor:pointer;z-index:200;box-shadow:0 4px 16px rgba(88,204,2,.5);white-space:nowrap;';b.textContent='📲 Add to Home Screen';b.onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;}b.remove();};document.body.appendChild(b);setTimeout(()=>b?.remove(),9000);},3000);});
 });
-if('speechSynthesis' in window){window.speechSynthesis.getVoices();window.speechSynthesis.addEventListener('voiceschanged',()=>window.speechSynthesis.getVoices());}
 </script>
 </body>
 </html>
